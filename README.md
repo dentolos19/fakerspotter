@@ -23,24 +23,26 @@ Players work through three escape rooms in the browser, earning points for corre
 - [SWR](https://swr.vercel.app) for loading the quiz content.
 - [React Markdown](https://github.com/remarkjs/react-markdown) for rendering page copy.
 - [Cloudflare Workers](https://developers.cloudflare.com/workers) for hosting.
+- [Alchemy](https://alchemy.run) for declaring and deploying the Cloudflare resources.
 - [Bun](https://bun.sh) for dependencies, linting, formatting, type checking, and tests.
 
 ## Getting Started
 
 ### Prerequisites
 
-- [Bun](https://bun.sh) 1.4 or newer
+- [Bun](https://bun.sh) 1.5 or newer
+- [Node.js](https://nodejs.org) 22.23 or newer
 - [Just](https://just.systems)
 
 ### Setup
 
-1. Install dependencies.
+1. Run `just setup` to install packages.
 
    ```sh
    just setup
    ```
 
-2. Start the development server and open http://localhost:3000.
+2. Run `just start` and open http://localhost:3000. The app needs no secrets.
 
    ```sh
    just start
@@ -48,7 +50,13 @@ Players work through three escape rooms in the browser, earning points for corre
 
 ## Documentation
 
-- [Cloudflare Development](docs/guides/cloudflare.md)
+- [Agent Instructions](AGENTS.md)
+- [Product Specifications](PRODUCT.md)
+- [Design System](DESIGN.md)
+- [Documentation Guidelines](docs/README.md)
+- [Local Development](docs/guides/development.md)
+- [Deployment](docs/guides/deployment.md)
+- [Security Checks](docs/guides/security-checks.md)
 
 ## License
 

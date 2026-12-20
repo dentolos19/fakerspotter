@@ -1,0 +1,69 @@
+import * as Cloudflare from "@alchemy.run/cloudflare";
+import * as Alchemy from "alchemy";
+import * as Secrets from "alchemy/Secrets";
+import { Stack } from "alchemy/Stack";
+import { passphraseEncryption } from "alchemy/State/PassphraseEncryption";
+import * as Config from "effect/Config";
+import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
+
+const workerName = "fakerspotter";
+const productionStage = "production";
+const domain = "fakerspotter.dennise.me";
+
+/**
+ * Derives every resource name from `workerName`: the app Worker is `fakerspotter-app`. Every stage other than
+ * production appends its own name, so `fakerspotter-app` becomes `fakerspotter-app-staging`. Names only allow
+ * lowercase letters, digits, and hyphens, so `dev_dennise` becomes `dev-dennise`.
+ */
+const names = Effect.gen(function* () {
+  const { stage } = yield* Stack;
+  const suffix = stage === productionStage ? "" : `-${stage.toLowerCase().replace(/[^a-z0-9-]+/g, "-")}`;
+  return (resource?: string) => `${workerName}${resource ? `-${resource}` : ""}${suffix}`;
+});
+
+export const App = Cloudflare.Website.Vinext(
+  "App",
+  Effect.gen(function* () {
+    const { stage } = yield* Stack;
+    const name = yield* names;
+    const production = stage === productionStage;
+    return {
+      name: name("app"),
+      main: "./src/server.ts",
+      // `Website.Vinext` always adds `nodejs_compat`, which is the only flag the app needs.
+      compatibility: { date: "2026-10-01" },
+      // Production is served only on its custom domain; other stages use their workers.dev URL.
+      domain: production ? domain : undefined,
+      workersDev: !production,
+      dev: { port: 3000 },
+      observability: {
+        logs: { enabled: true, invocationLogs: true },
+        traces: { enabled: true },
+        issues: { enabled: true },
+      },
+    };
+  }),
+);
+
+export default Alchemy.Stack(
+  "FakerSpotter",
+  {
+    providers: Cloudflare.providers(),
+    // The app has no secrets, so the stack reads only the process environment: the Cloudflare credentials and
+    // `ALCHEMY_PASSWORD`.
+    secrets: Secrets.ProcessEnv(),
+    // `alchemy dev` keeps its state on this machine; deployed stages share one store in Cloudflare, a Durable
+    // Object Worker named after the app, with secrets in state encrypted by `ALCHEMY_PASSWORD`.
+    state:
+      process.env.ALCHEMY_DEV === "true"
+        ? Alchemy.localState()
+        : Cloudflare.state({ workerName: `${workerName}-state` }).pipe(
+            Layer.provide(Layer.orDie(passphraseEncryption({ passphrase: Config.Redacted("ALCHEMY_PASSWORD") }))),
+          ),
+  },
+  Effect.gen(function* () {
+    const app = yield* App;
+    return { url: app.url };
+  }),
+);
