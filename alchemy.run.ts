@@ -22,6 +22,14 @@ const names = Effect.gen(function* () {
   return (resource?: string) => `${workerName}${resource ? `-${resource}` : ""}${suffix}`;
 });
 
+/** Whether the stack is deploying the production stage. */
+const isProduction = Effect.gen(function* () {
+  const { stage } = yield* Stack;
+  return stage === productionStage;
+});
+
+// Production keeps its Worker and its `VINEXT_KV_CACHE` namespace: a plan that would replace or delete either fails
+// before anything is applied. Other stages stay destroyable.
 export const App = Cloudflare.Website.Vinext(
   "App",
   Effect.gen(function* () {
@@ -38,13 +46,14 @@ export const App = Cloudflare.Website.Vinext(
       workersDev: !production,
       dev: { port: 3000 },
       observability: {
+        enabled: true,
         logs: { enabled: true, invocationLogs: true },
         traces: { enabled: true },
         issues: { enabled: true },
       },
     };
   }),
-);
+).pipe(Alchemy.RemovalPolicy.protect(isProduction));
 
 export default Alchemy.Stack(
   "FakerSpotter",

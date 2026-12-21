@@ -5,6 +5,7 @@
 | Command                           | Action                                                               |
 | --------------------------------- | -------------------------------------------------------------------- |
 | `just plan`                       | Preview the changes `just deploy` would make, with the same options. |
+| `just drift`                      | Compare the `production` stage with Cloudflare and report changes.   |
 | `just deploy`                     | Deploy the `production` stage.                                       |
 | `just environment=staging deploy` | Deploy a separate `staging` stage.                                   |
 | `just environment=<name> destroy` | Delete every resource of a stage. Without `environment`, it refuses. |
@@ -21,4 +22,12 @@ The app has no secrets, so there is no Infisical project. The stack reads only t
 
 ## Automatic Deployment
 
-A push to `main` runs the [Alchemy Deployment workflow](../../.github/workflows/deploy.yml) after the [Quality Gate](../../.github/workflows/test.yml) passes. It uses the GitHub `Production` environment, sets the deployment credentials from repository secrets, and runs `just deploy --yes`, since a push to `main` approves the plan printed in the log. A manual run deploys the selected branch.
+A push to `main` runs the [Alchemy Deployment workflow](../../.github/workflows/deploy.yml) after the [Quality Gate](../../.github/workflows/test.yml) passes. It uses the GitHub `Production` environment, sets the deployment credentials from repository secrets, and runs `just deploy --yes`, since a push to `main` approves the plan printed in the log. A manual run deploys the selected branch. A second push waits for the running deployment instead of cancelling it, so a deployment never stops halfway through applying.
+
+## Protection
+
+In the `production` stage, the Worker and its `VINEXT_KV_CACHE` namespace carry a removal policy of `protect`. A plan that would replace or delete either one, including `just environment=production destroy`, fails before anything is applied. To replace or delete one on purpose, remove `protect` from [`alchemy.run.ts`](../../alchemy.run.ts) and deploy first. Other stages are not protected.
+
+## Drift Check
+
+The [Alchemy Drift Check workflow](../../.github/workflows/drift.yml) runs every Monday at 01:00 UTC and on demand. It runs `just drift`, which compares the `production` stage with Cloudflare, so a dashboard edit to the Worker or its domain shows up. The command never repairs. It exits with 2 when it finds drift and 3 when it cannot check a resource, and either fails the job and emails the owner. The workflow uses the same deployment credentials as the deployment workflow but not the `Production` environment. To repair drift, review `just plan` and run `just deploy`.

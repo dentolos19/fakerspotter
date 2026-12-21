@@ -11,6 +11,7 @@ Faker Spotter is a cyberwellness toolkit that teaches students to identify fake 
 - `just test`: Run the Bun tests in `tests/`.
 - `just secure`: Scan for leaked secrets, vulnerable dependencies, unsafe workflows, and risky code. See [Security Checks](docs/guides/security-checks.md).
 - `just plan`: Preview what `just deploy` would create or change.
+- `just drift`: Report changes made in Cloudflare outside this repository. Exits with 2 when it finds drift and never repairs.
 - `just deploy`: Build the app and create or update every resource with Alchemy. Set `environment=<name>` to deploy another stage.
 - `just destroy`: Delete every resource of a stage. Refuses to run without an explicit `environment`.
 
