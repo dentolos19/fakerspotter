@@ -2,6 +2,7 @@ import { createFileRoute, Link, useHydrated, useNavigate } from "@tanstack/react
 import { useState } from "react";
 import { Modal } from "react-bootstrap";
 
+import { AwardMark } from "#/components/award-list";
 import Loading from "#/components/loading";
 import RoomClosed from "#/components/room-closed";
 import { awardFor, nextAwardFor } from "#/lib/awards";
@@ -29,7 +30,7 @@ function Page() {
   return (
     <main className={"my-auto py-4 text-center"}>
       <h1 className={"display-5 fw-bold mb-4"}>Congratulations!</h1>
-      <img alt={""} src={award.image} width={256} height={256} />
+      <AwardMark image={award.image} large />
       <h2 className={"h3 fw-bold mt-4"}>{award.title}</h2>
       <p className={"fs-5 mb-1"}>
         You scored <strong>{settings.score}</strong> of 1000 points.
@@ -48,7 +49,7 @@ function Page() {
         </Link>
       </div>
       <Modal centered show={confirming} onHide={() => setConfirming(false)} aria-labelledby="reset-title">
-        <Modal.Header>
+        <Modal.Header closeButton>
           <Modal.Title as="h2" className={"h5 fw-bold"} id="reset-title">
             Play Again?
           </Modal.Title>

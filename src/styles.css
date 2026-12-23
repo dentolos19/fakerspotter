@@ -25,6 +25,9 @@
   --bs-link-hover-color-rgb: 23, 72, 122;
   --bs-primary: #d80054;
   --bs-primary-rgb: 216, 0, 84;
+  /* Darker than Bootstrap's default green so it meets AA contrast on both white and paper. */
+  --bs-success: #146c43;
+  --bs-success-rgb: 20, 108, 67;
 }
 
 .btn {
@@ -57,7 +60,7 @@
 
 .btn-outline-secondary {
   --bs-btn-color: #3b434d;
-  --bs-btn-border-color: #8794a3;
+  --bs-btn-border-color: #727f8f;
   --bs-btn-hover-bg: #3b434d;
   --bs-btn-hover-border-color: #3b434d;
   --bs-btn-active-bg: #212529;
@@ -123,7 +126,7 @@ h1 {
 }
 
 .cover-image {
-  width: clamp(8rem, 30vw, 22rem);
+  width: clamp(9.5rem, 34vw, 22rem);
 }
 
 /* The same rubber stamp as the logo. It hangs off the card's top edge, so it never covers the question. */
@@ -166,10 +169,13 @@ h1 {
   }
 }
 
-/* Room for two lines, so the answers rarely move between questions. */
+/* Room for two lines before answering, so the answers rarely move between questions. */
 .question {
-  min-height: 2.6em;
   line-height: 1.3;
+}
+
+.question-open {
+  min-height: 2.6em;
 }
 
 .meter > span {
@@ -191,20 +197,35 @@ h1 {
 /* Shows only the crown of an award image, without the title drawn below it. */
 .award-mark {
   flex: none;
-  width: 3.5rem;
-  height: 2.3rem;
+  width: 3.5em;
+  height: 2.3em;
   overflow: hidden;
+  font-size: 1rem;
+}
+
+.award-mark-lg {
+  margin-inline: auto;
+  font-size: 2.75rem;
 }
 
 .award-mark > img {
   display: block;
-  width: 4.75rem;
-  margin: -0.65rem -0.625rem;
+  width: 4.75em;
+  margin: -0.65em -0.625em;
 }
 
 .award-mark > .whole {
-  width: 2.3rem;
+  width: 2.3em;
   margin: 0 auto;
+}
+
+.award-mark-lg > .whole {
+  width: 3.2em;
+  height: 3.2em;
+}
+
+.award-mark-lg:has(.whole) {
+  height: 3.2em;
 }
 
 /* Bootstrap controls are 38px to 43px tall, below the 44px touch target. */
@@ -219,5 +240,13 @@ h1 {
 
   .navbar-nav {
     --bs-nav-link-padding-y: 0.625rem;
+  }
+
+  .btn-close {
+    box-sizing: border-box;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    margin: -0.5rem;
+    padding: 0.75rem;
   }
 }

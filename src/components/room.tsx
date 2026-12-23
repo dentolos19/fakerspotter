@@ -127,8 +127,8 @@ function Game<Question>({
       </div>
       <div
         className={"card mt-5"}
-        // Holding Enter would otherwise answer and skip questions unread.
-        onKeyDown={(event) => event.repeat && event.key === "Enter" && event.preventDefault()}
+        // Holding Enter or Space would otherwise answer and skip questions unread.
+        onKeyDown={(event) => event.repeat && (event.key === "Enter" || event.key === " ") && event.preventDefault()}
       >
         {result && (
           <div className={`stamp ${isTrue(question) ? "stamp-true" : ""}`} aria-hidden>
@@ -138,7 +138,7 @@ function Game<Question>({
         <div className={"card-body p-4"}>
           <h2
             key={round}
-            className={"question h3 fw-bold mb-3"}
+            className={`question ${result ? "" : "question-open "}h3 fw-bold mb-3`}
             ref={round > 1 ? focusOnMount : undefined}
             tabIndex={-1}
           >
@@ -147,7 +147,7 @@ function Game<Question>({
           {children?.(question)}
           <div role="status">
             {result && (
-              <div className={"border-top pt-3 mb-4"}>
+              <div className={"border-top pt-3 mb-3"}>
                 <p className={"fs-5 mb-1"}>
                   <strong className={result.correct ? "text-success" : "text-primary"}>
                     {result.correct ? "Correct." : "Not quite."}

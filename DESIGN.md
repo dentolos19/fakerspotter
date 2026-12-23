@@ -20,7 +20,7 @@ The logo is a newspaper with a FAKE stamp, and the interface borrows both. Pages
 - **Slate** (`#3b434d`, `btn-dark`): Answers.
 - **Blue** (`#1f5fa0`): Links, focus rings, and the stamp for a true answer.
 - **Paper** (`#f5f8fd`): The page background. Cards, lists, and the navigation bar are white with a pale blue border.
-- **Green** (`success`): Correct answers and completed rooms, only on white, where it meets the contrast minimum.
+- **Green** (`#146c43`, `success`): Correct answers and completed rooms. Darker than Bootstrap's default so it meets the contrast minimum on both white and paper.
 - The body font is Inter, self-hosted through `@fontsource-variable/inter` and preloaded in [`src/routes/__root.tsx`](src/routes/__root.tsx). Titles use `fw-bold`.
 - Spacing uses Bootstrap defaults.
 
@@ -40,7 +40,7 @@ The logo is a newspaper with a FAKE stamp, and the interface borrows both. Pages
 - Errors and blocked states use [`src/components/status-page.tsx`](src/components/status-page.tsx): a centered title, one sentence, and the next step. [`src/components/load-error.tsx`](src/components/load-error.tsx) offers Try Again, and [`src/components/room-closed.tsx`](src/components/room-closed.tsx) offers Play.
 - Actions that delete progress ask for confirmation in a React Bootstrap `Modal`.
 - News photos sit in a fixed 16:9 frame with `object-fit-contain`, so the page does not move while they load and nothing is cropped.
-- Award images are SVG files in `public/assets/`. Lists show only the crown through `award-mark`.
+- Award images are SVG files in `public/assets/`. Lists and the finish page show only the crown through `AwardMark` (`award-mark`), hiding the baked-in title text.
 
 ## Accessibility
 

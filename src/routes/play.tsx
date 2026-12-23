@@ -42,7 +42,7 @@ function Page() {
             <span className={"room-number fs-3 fw-bold lh-1 text-primary"}>{room.number}</span>
             <div className={"flex-grow-1"}>
               <h3 className={"h6 fw-bold mb-1"}>{room.title}</h3>
-              <div className={"text-body-secondary"}>
+              <div className={"small text-body-secondary"}>
                 {room.questions} questions, up to {room.points} points
               </div>
             </div>
@@ -58,7 +58,8 @@ function Page() {
 }
 
 function RoomStatus({ number }: { number: keyof typeof ROOMS }) {
-  if (settings.isCompleted(number)) return <span className={"fw-semibold text-success"}>Completed</span>;
-  if (number === settings.nextRoom) return <span className={"fw-semibold"}>Up Next</span>;
-  return <span className={"text-body-secondary"}>Locked</span>;
+  if (settings.isCompleted(number))
+    return <span className={"small fw-semibold text-success text-nowrap"}>Completed</span>;
+  if (number === settings.nextRoom) return <span className={"small fw-semibold text-nowrap"}>Up Next</span>;
+  return <span className={"small text-body-secondary text-nowrap"}>Locked</span>;
 }
