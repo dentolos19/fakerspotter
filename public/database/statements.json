@@ -1,6 +1,6 @@
 [
   {
-    "statement": "1 liter of water weighs 1 kilogram.",
+    "statement": "1 liter of water has a mass of about 1 kilogram.",
     "isOpinion": false
   },
   {
@@ -20,7 +20,7 @@
     "isOpinion": false
   },
   {
-    "statement": "Water always comes from the sky.",
+    "statement": "Rain falls from clouds.",
     "isOpinion": false
   },
   {
@@ -28,7 +28,7 @@
     "isOpinion": true
   },
   {
-    "statement": "Singapore gained independence on 1965.",
+    "statement": "Singapore gained independence in 1965.",
     "isOpinion": false
   },
   {
@@ -68,7 +68,7 @@
     "isOpinion": false
   },
   {
-    "statement": "Sir Ian McKellan played Gandalf in the Lord of the Rings and the Hobbit franchises.",
+    "statement": "Sir Ian McKellen played Gandalf in The Lord of the Rings and The Hobbit films.",
     "isOpinion": false
   },
   {
@@ -92,7 +92,7 @@
     "isOpinion": false
   },
   {
-    "statement": "Mr Lee Hsien Loong is the Prime Minister of Singapore.",
+    "statement": "Mr Lee Kuan Yew was the first Prime Minister of Singapore.",
     "isOpinion": false
   },
   {
@@ -100,7 +100,7 @@
     "isOpinion": true
   },
   {
-    "statement": "The internet is being used by teenagers to waste their time in social media.",
+    "statement": "Teenagers waste their time on social media.",
     "isOpinion": true
   },
   {

@@ -1,74 +1,91 @@
 [
   {
     "imageUrl": "/assets/news/news0.jpg",
+    "imageAlt": "Two photos side by side: a castle above a riverside town, and a jogger passing the Merlion statue in Singapore.",
     "headline": "Fully vaccinated travelers can travel to Germany and back without serving SHN from Sept 8.",
     "background": "Source: The Straits Times",
+    "explanation": "Singapore opened a quarantine-free travel lane with Germany for fully vaccinated travelers on September 8, 2021. SHN stands for Stay-Home Notice.",
     "isFake": false
   },
   {
     "imageUrl": "/assets/news/news1.webp",
+    "imageAlt": "A person in glasses typing on a laptop at a desk with several screens full of code.",
     "headline": "Why programming is very bad for your health.",
     "background": "Source: Dennise's Awesome Facts",
     "isFake": true
   },
   {
     "imageUrl": "/assets/news/news2.jpg",
+    "imageAlt": "A colorful collage of people in protective suits, gears and helicopters, with the words Coronavirus Bioweapon.",
     "headline": "Coronavirus Biological Weapon - How China Stole Coronavirus From Canada And Weaponized It.",
     "background": "Source: GreatGameIndia",
+    "explanation": "PolitiFact and FactCheck.org checked this claim in January 2020 and found no evidence that the virus was stolen from Canada.",
     "isFake": true
   },
   {
     "imageUrl": "/assets/news/news3.jpg",
+    "imageAlt": "A person in a black face mask and a black shirt walking outdoors.",
     "headline": "Singapore YouTuber Dee Kosh charged with offering cash to boys below 18 for sexual services",
     "background": "Source: TheStar",
     "isFake": false
   },
   {
     "imageUrl": "/assets/news/news4.jpg",
+    "imageAlt": "Two medical illustrations side by side: a chest and a large intestine, each with one glowing spot.",
     "headline": "3 Reasons Why You Should Stop Eating Peanut Butter Cups!",
     "background": "Source: David Wolfe",
     "isFake": true
   },
   {
     "imageUrl": "/assets/news/news5.webp",
+    "imageAlt": "A crowd of people in desert camouflage beside a white plane with Trump painted on it. One of them is waving.",
     "headline": "Donald Trump sent his own plane to transport 200 stranded marines.",
     "background": "The Trump campaign has confirmed to Hannity.com that Mr. Trump did indeed send his plane to make two trips from North Carolina to Miami, Florida to transport over 200 Gulf War Marines back home.\n\nSource: Sean Hannity Show",
+    "explanation": "Snopes and The Washington Post checked this story and found it false. The photo shows a plane from the Trump Shuttle airline, not a jet that Trump sent.",
     "isFake": true
   },
   {
     "imageUrl": "/assets/news/news6.jpg",
+    "imageAlt": "An astronaut in a white spacesuit working outside a spacecraft, next to a robotic arm.",
     "headline": "Chinese astronauts conduct second spacewalk outside planned space station.",
     "background": "Source: Cable News Network (CNN)",
     "isFake": false
   },
   {
     "imageUrl": "/assets/news/news7.jpg",
+    "imageAlt": "A group of armed men walking down a road from a guarded gate.",
     "headline": "Biden says second Kabul airport attack likely in 24-36 hours.",
     "background": "Source: Unknown",
     "isFake": false
   },
   {
     "imageUrl": "/assets/news/news8.jpg",
+    "imageAlt": "A blurry orange ring of light around a dark center, on a black background.",
     "headline": "First Image of a Black Hole.",
     "background": "Using the Event Horizon Telescope, scientists obtained an image of the black hole at the center of the galaxy M87.\n\nSource: NASA",
     "isFake": false
   },
   {
     "imageUrl": "/assets/news/news9.jpg",
+    "imageAlt": "A soccer player seen from behind, with one hand on their head. The shirt says Messi, number 10.",
     "headline": "Lionel Messi to leave Barcelona soccer team.",
     "background": "Source: Mundo Hispanico",
     "isFake": false
   },
   {
     "imageUrl": "/assets/news/news10.webp",
+    "imageAlt": "The top half of the sun, glowing orange, with bright patches and flares along its edge.",
     "headline": "Why a big solar storm today can stop your Internet; Indian scientist says prepare for superstorm event.",
     "background": "A massive Internet outage can be caused by a massive solar storm today, especially if it is a solar superstorm. The Indian scientist says global infra is very vulnerable to solar storms. Preparing for a solar storm-Internet apocalypse is important as it will have a grave impact across the world.\n\nSource: Hindustan Times",
+    "explanation": "The scientist is a computer science professor at the University of California, Irvine, who presented this research in August 2021.",
     "isFake": false
   },
   {
     "imageUrl": "/assets/news/news11.jpg",
+    "imageAlt": "Two photos side by side: a lion strapped to a table facing the Metro Goldwyn Mayer logo, and the same lion facing a hospital scanner.",
     "headline": "Behind the scenes photo of MGM intro.",
     "background": "Source: Unknown",
+    "explanation": "The photo on the left is doctored. The original on the right was taken in 2005, when a lion in Israel had a CT scan. The studio's logo was added later.",
     "isFake": true
   }
 ]

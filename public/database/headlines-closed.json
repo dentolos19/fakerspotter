@@ -6,7 +6,7 @@
   },
   {
     "headline": "FEMA Says Texans Will Need to Be Vaccinated Before They Can Receive Aid After Hurricane Harvey",
-    "background": "This isFake news story spread on social media after Hurricane Harvey hit Texas. The story so spooked people that FEMA eventually issued a statement denying the charge.",
+    "background": "This fake news story spread on social media after Hurricane Harvey hit Texas. The story so spooked people that FEMA eventually issued a statement denying the charge.",
     "isFake": true
   },
   {
@@ -26,7 +26,7 @@
   },
   {
     "headline": "Police Appeal for Information About Chicken Crossing Road",
-    "background": "This is real news reported by the BBC in 2016. Police were called when drivers in a British town spotted a lone chicken wandering the street and grew concerned. Officers caught the hen, then reached out to the community to find its owner.",
+    "background": "This is real news reported by the BBC in 2016. Police were called when drivers in the Scottish city of Dundee spotted a lone chicken wandering the street and grew concerned. Officers caught the hen, then reached out to the community to find its owner.",
     "isFake": false
   },
   {
@@ -41,12 +41,12 @@
   },
   {
     "headline": "Man Walks in to Haunted House with Chainsaw, Murders 7 People",
-    "background": "This isFake news story originated in 2014, and recirculates at Halloween each year.",
+    "background": "This fake news story originated in 2014, and recirculates at Halloween each year.",
     "isFake": true
   },
   {
     "headline": "President Trump Mocked Prime Minister Trudeau for Celebrating Thanksgiving Six Weeks Early",
-    "background": "Satirical news site Burrard Street Journal published this story, even showing a \"real\" tweet from Trump. Thankfully, the story was isFake news, and Canada celebrated Thanksgiving without any insults from America's commander-in-chief.",
+    "background": "Satirical news site Burrard Street Journal published this story, even showing a \"real\" tweet from Trump. Thankfully, the story was fake news, and Canada celebrated Thanksgiving without any insults from America's commander-in-chief.",
     "isFake": true
   },
   {
@@ -61,7 +61,7 @@
   },
   {
     "headline": "Texas Mosque Refuses to Help Hurricane Harvey Survivors",
-    "background": "This isFake news story comes from satirical site America's Last Line of Defense. The story they published, though, was entirely fabricated — including the name of the mosque and the men quoted in the story.",
+    "background": "This fake news story comes from satirical site America's Last Line of Defense. The story they published, though, was entirely fabricated — including the name of the mosque and the men quoted in the story.",
     "isFake": true
   },
   {
@@ -81,7 +81,7 @@
   },
   {
     "headline": "Immigrants Arrested for Starting California Wildfires",
-    "background": "This fabrication was based on a real arrest. However, the man arrested was not in any way connected to the California wildfires. When a satirical site picked up the story, they omitted that fact.",
+    "background": "This fabrication was based on a real arrest. However, the man was arrested over one small fire, a week after the deadly 2017 wildfires began. The local sheriff said nothing linked him to them.",
     "isFake": true
   }
 ]

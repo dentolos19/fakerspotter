@@ -21,5 +21,9 @@ test("every room has questions and every news image exists", async () => {
     ["statements", "headlines-closed", "news", "tips"].map(load),
   );
   for (const list of [statements, headlines, news, tips]) expect(list.length).toBeGreaterThan(0);
-  for (const { imageUrl } of news) expect(await Bun.file(`public${imageUrl}`).exists()).toBe(true);
+  for (const { imageAlt, imageUrl } of news) {
+    expect(await Bun.file(`public${imageUrl}`).exists()).toBe(true);
+    expect(imageAlt).toBeString();
+    expect(imageAlt.length).toBeGreaterThan(20);
+  }
 });

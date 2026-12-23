@@ -13,8 +13,11 @@ export type ClosedHeadlineDocument = {
 
 export type NewsDocument = {
   imageUrl: string;
+  imageAlt: string;
   headline: string;
   background: string;
+  /** Why the news is real or fake, where a fact check or official source settles it. */
+  explanation?: string;
   isFake: boolean;
 };
 
