@@ -24,7 +24,7 @@ const roomKey = (number: RoomNumber) => `room${number}finished`;
 
 const settings = {
   get score() {
-    return Number.parseInt(read("score") ?? "", 10) || 0;
+    return Math.max(0, Number.parseInt(read("score") ?? "", 10) || 0);
   },
   /** The first room left to play, or undefined once all are complete. */
   get nextRoom() {

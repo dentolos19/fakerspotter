@@ -58,8 +58,10 @@ test("a reset returns to the first room with no score", () => {
   expect(settings.nextRoom).toBe(1);
 });
 
-test("an unreadable score counts as zero", () => {
+test("an unreadable or negative score counts as zero", () => {
   items.set("score", "undefined");
+  expect(settings.score).toBe(0);
+  items.set("score", "-50");
   expect(settings.score).toBe(0);
 });
 
