@@ -1,47 +1,64 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import ReactMarkdown from "react-markdown";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import useSWR from "swr";
 
+import AwardList from "#/components/award-list";
 import LoadError from "#/components/load-error";
 import Loading from "#/components/loading";
+import PageText from "#/components/page-text";
 import { fetchText } from "#/lib/database";
+import { nextStep } from "#/lib/progress";
+import { ROOMS } from "#/lib/rooms";
 import settings from "#/lib/settings";
 
-export const Route = createFileRoute("/play")({ component: Page });
+export const Route = createFileRoute("/play")({
+  head: () => ({ meta: [{ title: "How to Play | Faker Spotter" }] }),
+  component: Page,
+});
 
 function Page() {
-  const navigate = useNavigate();
-
   const { data: text, error, isValidating, mutate } = useSWR("/assets/intro.md", fetchText);
   if (error && text === undefined) return <LoadError pending={isValidating} onRetry={() => void mutate()} />;
   if (text === undefined) return <Loading />;
 
-  const startHandler = () => {
-    if (settings.isRoom3Completed) {
-      void navigate({ to: "/finish" });
-    } else if (settings.isRoom2Completed) {
-      void navigate({ to: "/room/3" });
-    } else if (settings.isRoom1Completed) {
-      void navigate({ to: "/room/2" });
-    } else {
-      void navigate({ to: "/room/1" });
-    }
-  };
+  const step = nextStep();
 
   return (
     <main>
-      <h1 className={"visually-hidden"}>How to Play</h1>
-      <ReactMarkdown>{text}</ReactMarkdown>
-      <div className={"d-flex justify-content-center"}>
-        <div className={"btn-group"}>
-          <button type="button" className={"btn btn-primary"} onClick={startHandler}>
-            Start
-          </button>
-          <Link className={"btn btn-secondary"} to={"/"} activeOptions={{ exact: true }}>
-            Back
-          </Link>
-        </div>
+      <h1 className={"fw-bold mb-3"}>How to Play</h1>
+      <PageText>{text}</PageText>
+      <div className={"d-flex flex-wrap gap-2 mt-4"}>
+        <Link className={"btn btn-primary btn-lg px-4"} to={step.to}>
+          {step.label}
+        </Link>
+        <Link className={"btn btn-outline-secondary btn-lg"} to={"/"} activeOptions={{ exact: true }}>
+          Back
+        </Link>
       </div>
+
+      <h2 className={"h4 fw-bold mt-5 mb-3"}>Escape Rooms</h2>
+      <ol className={"list-group"}>
+        {Object.values(ROOMS).map((room) => (
+          <li key={room.number} className={"list-group-item d-flex align-items-center gap-3 py-3"}>
+            <span className={"room-number fs-3 fw-bold lh-1 text-primary"}>{room.number}</span>
+            <div className={"flex-grow-1"}>
+              <h3 className={"h6 fw-bold mb-1"}>{room.title}</h3>
+              <div className={"text-body-secondary"}>
+                {room.questions} questions, up to {room.points} points
+              </div>
+            </div>
+            <RoomStatus number={room.number} />
+          </li>
+        ))}
+      </ol>
+
+      <h2 className={"h4 fw-bold mt-5 mb-3"}>End Awards</h2>
+      <AwardList />
     </main>
   );
+}
+
+function RoomStatus({ number }: { number: keyof typeof ROOMS }) {
+  if (settings.isCompleted(number)) return <span className={"fw-semibold text-success"}>Completed</span>;
+  if (number === settings.nextRoom) return <span className={"fw-semibold"}>Up Next</span>;
+  return <span className={"text-body-secondary"}>Locked</span>;
 }

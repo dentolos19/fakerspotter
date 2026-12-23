@@ -4,10 +4,13 @@ import { Modal } from "react-bootstrap";
 
 import Loading from "#/components/loading";
 import RoomClosed from "#/components/room-closed";
-import { awardFor } from "#/lib/awards";
+import { awardFor, nextAwardFor } from "#/lib/awards";
 import settings from "#/lib/settings";
 
-export const Route = createFileRoute("/finish")({ component: Page });
+export const Route = createFileRoute("/finish")({
+  head: () => ({ meta: [{ title: "Your Award | Faker Spotter" }] }),
+  component: Page,
+});
 
 function Page() {
   const navigate = useNavigate();
@@ -16,52 +19,54 @@ function Page() {
 
   if (!hydrated) return <Loading />;
 
-  if (!(settings.isRoom1Completed && settings.isRoom2Completed && settings.isRoom3Completed)) {
-    return <RoomClosed title="Finish">Please complete all rooms.</RoomClosed>;
+  if (settings.nextRoom) {
+    return <RoomClosed title="No Award Yet">Complete all three rooms to get your award.</RoomClosed>;
   }
 
-  const currentScore = settings.score;
-  const award = awardFor(currentScore);
-
-  const resetHandler = () => {
-    settings.score = 0;
-    settings.isRoom1Completed = false;
-    settings.isRoom2Completed = false;
-    settings.isRoom3Completed = false;
-    void navigate({ to: "/" });
-  };
+  const award = awardFor(settings.score);
+  const nextAward = nextAwardFor(settings.score);
 
   return (
-    <main className={"d-flex flex-column align-items-center"}>
-      <h1>Congratulations!</h1>
-      <div className={"d-flex flex-column align-items-center"}>
-        <img alt={award.title} src={award.image} width={256} height={256} />
-        <h2 className={currentScore >= 1000 ? "h5 mt-4" : "h5"}>{award.title}</h2>
-      </div>
-      <p>
-        {"You've"} scored {currentScore} points!
+    <main className={"my-auto py-4 text-center"}>
+      <h1 className={"display-5 fw-bold mb-4"}>Congratulations!</h1>
+      <img alt={""} src={award.image} width={256} height={256} />
+      <h2 className={"h3 fw-bold mt-4"}>{award.title}</h2>
+      <p className={"fs-5 mb-1"}>
+        You scored <strong>{settings.score}</strong> of 1000 points.
       </p>
-      <div className={"btn-group"}>
-        <button type="button" className={"btn btn-danger"} onClick={() => setConfirming(true)}>
-          Reset
+      {nextAward && (
+        <p className={"text-body-secondary mb-0"}>
+          Reach {nextAward.minimum} points to become a {nextAward.title}.
+        </p>
+      )}
+      <div className={"d-flex flex-wrap justify-content-center gap-2 mt-4"}>
+        <button type="button" className={"btn btn-primary btn-lg"} onClick={() => setConfirming(true)}>
+          Play Again
         </button>
-        <Link className={"btn btn-secondary"} to={"/"} activeOptions={{ exact: true }}>
-          Back
+        <Link className={"btn btn-outline-secondary btn-lg"} to={"/"} activeOptions={{ exact: true }}>
+          Home
         </Link>
       </div>
       <Modal centered show={confirming} onHide={() => setConfirming(false)} aria-labelledby="reset-title">
         <Modal.Header>
-          <Modal.Title as="h2" className={"h5"} id="reset-title">
-            Reset Progress?
+          <Modal.Title as="h2" className={"h5 fw-bold"} id="reset-title">
+            Play Again?
           </Modal.Title>
         </Modal.Header>
         <Modal.Body>This clears your score and completed rooms on this device.</Modal.Body>
         <Modal.Footer>
-          <button type="button" className={"btn btn-secondary"} onClick={() => setConfirming(false)}>
+          <button type="button" className={"btn btn-outline-secondary"} onClick={() => setConfirming(false)}>
             Cancel
           </button>
-          <button type="button" className={"btn btn-danger"} onClick={resetHandler}>
-            Reset
+          <button
+            type="button"
+            className={"btn btn-primary"}
+            onClick={() => {
+              settings.reset();
+              void navigate({ to: "/play" });
+            }}
+          >
+            Clear and Play Again
           </button>
         </Modal.Footer>
       </Modal>
