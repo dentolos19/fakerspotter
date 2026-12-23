@@ -1,6 +1,6 @@
 # 0004. Protect Production and Check Drift
 
-- Status: Accepted
+- Status: Accepted, with the cache namespace and static pages superseded by 0005
 - Date: 2026-12-21
 
 ## Context

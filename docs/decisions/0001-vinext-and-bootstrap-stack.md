@@ -1,6 +1,6 @@
 # 0001. Vinext and Bootstrap Stack
 
-- Status: Superseded in part by 0003
+- Status: Superseded by 0005
 - Date: 2026-11-28
 
 ## Context

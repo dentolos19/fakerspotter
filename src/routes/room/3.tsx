@@ -1,28 +1,26 @@
-"use client";
-
-import { useRouter } from "next/navigation";
+import { createFileRoute, useHydrated, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 
-import Loading from "#/app/loading";
 import LoadError from "#/components/load-error";
+import Loading from "#/components/loading";
 import RoomContainer from "#/components/room-container";
-import { ClosedHeadlineDocument, useClosedHeadlineQuestions } from "#/lib/database";
-import settings, { useHydrated } from "#/lib/settings";
+import { type NewsDocument, useNewsQuestions } from "#/lib/database";
+import settings from "#/lib/settings";
 import { generateRandom, pickRandom } from "#/lib/utilities";
 
-// TODO: add multiple headline questions
+const MAX_POINTS = 500;
 
-const MAX_POINTS = 200;
+export const Route = createFileRoute("/room/3")({ component: Page });
 
-export default function Page() {
-  const router = useRouter();
+function Page() {
+  const navigate = useNavigate();
   const hydrated = useHydrated();
 
-  const [question, setQuestion] = useState<ClosedHeadlineDocument>();
+  const [question, setQuestion] = useState<NewsDocument>();
   const [currentCount, setCurrentCount] = useState(0);
   const [currentPoints, setCurrentPoints] = useState(MAX_POINTS);
 
-  const { data: questions, error } = useClosedHeadlineQuestions();
+  const { data: questions, error } = useNewsQuestions();
   const initialQuestion = useMemo(() => (questions ? pickRandom(questions) : undefined), [questions]);
   const currentQuestion = question ?? initialQuestion;
 
@@ -30,26 +28,26 @@ export default function Page() {
   if ((error && !questions) || questions?.length === 0) return <LoadError />;
   if (!currentQuestion || !questions) return <Loading />;
 
-  if (settings.isRoom2Completed) {
+  if (settings.isRoom3Completed) {
     return <div className={"alert alert-danger"}>You have already completed this room.</div>;
   }
 
-  if (!settings.isRoom1Completed) {
-    return <div className={"alert alert-danger"}>Please complete the previous room.</div>;
+  if (!(settings.isRoom1Completed && settings.isRoom2Completed)) {
+    return <div className={"alert alert-danger"}>Please complete the previous room(s).</div>;
   }
 
   const currentScore = settings.score;
 
   const answerHandler = (answeredFake: boolean) => {
-    if (settings.isRoom2Completed) return;
+    if (settings.isRoom3Completed) return;
     const correct = currentQuestion.isFake === answeredFake;
     const nextCount = correct ? currentCount + 1 : currentCount;
-    const nextPoints = correct ? currentPoints : currentPoints - generateRandom(0, 40);
+    const nextPoints = correct ? currentPoints : currentPoints - generateRandom(0, 100);
 
     if (nextCount >= 5 || nextPoints < 100) {
       settings.score += nextPoints;
-      settings.isRoom2Completed = true;
-      router.push("/room/3");
+      settings.isRoom3Completed = true;
+      void navigate({ to: "/finish" });
       return;
     }
 
@@ -60,25 +58,28 @@ export default function Page() {
 
   return (
     <RoomContainer
-      title={`Room 2: Spot the fake headline! (${currentCount}/5) | ${MAX_POINTS} room points → ${currentPoints} current points | ${currentScore} total score`}
+      className={"text-center"}
+      title={`Room 3: Spot the fake news! (${currentCount}/5) | ${MAX_POINTS} room points → ${currentPoints} current points | ${currentScore} total score`}
     >
       <h5>{currentQuestion.headline}</h5>
+      <img className={"img-fluid my-2 rounded"} alt={"News Image"} src={currentQuestion.imageUrl} />
+      <p>{currentQuestion.background}</p>
       <div className={"btn-group"}>
         <button
-          className={"btn btn-primary"}
+          className={"btn btn-success"}
           onClick={() => {
             answerHandler(false);
           }}
         >
-          True
+          Real
         </button>
         <button
-          className={"btn btn-secondary"}
+          className={"btn btn-danger"}
           onClick={() => {
             answerHandler(true);
           }}
         >
-          False
+          Fake
         </button>
       </div>
     </RoomContainer>

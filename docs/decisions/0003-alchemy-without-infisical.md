@@ -1,6 +1,6 @@
 # 0003. Deploy With Alchemy Without Infisical
 
-- Status: Accepted
+- Status: Accepted, with `Website.Vinext` and its cache superseded by 0005
 - Date: 2026-12-20
 - Supersedes: [0002](0002-deployment-without-secrets-file.md), and the `cloudflare.config.ts` entrypoint in [0001](0001-vinext-and-bootstrap-stack.md). Vinext and React Bootstrap stay.
 

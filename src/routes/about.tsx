@@ -1,14 +1,14 @@
-"use client";
-
-import Link from "next/link";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import ReactMarkdown from "react-markdown";
 import useSWR from "swr";
 
-import Loading from "#/app/loading";
 import LoadError from "#/components/load-error";
+import Loading from "#/components/loading";
 import { fetchText } from "#/lib/database";
 
-export default function Page() {
+export const Route = createFileRoute("/about")({ component: Page });
+
+function Page() {
   const { data: text, error } = useSWR("/assets/about.md", fetchText);
   if (error && text === undefined) return <LoadError />;
   if (text === undefined) return <Loading />;
@@ -17,7 +17,7 @@ export default function Page() {
     <main>
       <ReactMarkdown>{text}</ReactMarkdown>
       <div className={"d-flex justify-content-center"}>
-        <Link className={"btn btn-secondary"} href={".."}>
+        <Link className={"btn btn-secondary"} to={"/"} activeOptions={{ exact: true }}>
           Back
         </Link>
       </div>

@@ -7,13 +7,13 @@
 
 ## Styling
 
-- [`src/app/globals.scss`](src/app/globals.scss) imports the full Bootstrap Sass bundle with no overrides.
-- Style elements with Bootstrap utility and component classes, such as `card`, `alert`, `btn-group`, and `d-flex`. There is no custom CSS.
+- [`src/styles.css`](src/styles.css) imports the compiled Bootstrap stylesheet and sets only the body font.
+- Style elements with Bootstrap utility and component classes, such as `card`, `alert`, `btn-group`, and `d-flex`, instead of custom CSS.
 
 ## Tokens
 
 - Colors, spacing, and radius use Bootstrap defaults.
-- The body font is Inter, loaded with `next/font/google` in [`src/app/layout.tsx`](src/app/layout.tsx).
+- The body font is Inter, self-hosted through `@fontsource-variable/inter` and preloaded in [`src/routes/__root.tsx`](src/routes/__root.tsx).
 
 ## Layout
 

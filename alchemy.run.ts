@@ -22,15 +22,13 @@ const names = Effect.gen(function* () {
   return (resource?: string) => `${workerName}${resource ? `-${resource}` : ""}${suffix}`;
 });
 
-/** Whether the stack is deploying the production stage. */
-const isProduction = Effect.gen(function* () {
-  const { stage } = yield* Stack;
-  return stage === productionStage;
-});
+/**
+ * Production keeps its Worker: a plan that would replace or delete it fails before anything is applied. Other stages
+ * stay destroyable. See decision 0004.
+ */
+const protectProduction = Alchemy.RemovalPolicy.protect(Effect.map(Stack, ({ stage }) => stage === productionStage));
 
-// Production keeps its Worker and its `VINEXT_KV_CACHE` namespace: a plan that would replace or delete either fails
-// before anything is applied. Other stages stay destroyable.
-export const App = Cloudflare.Website.Vinext(
+export const App = Cloudflare.Website.Vite(
   "App",
   Effect.gen(function* () {
     const { stage } = yield* Stack;
@@ -39,7 +37,7 @@ export const App = Cloudflare.Website.Vinext(
     return {
       name: name("app"),
       main: "./src/server.ts",
-      // `Website.Vinext` always adds `nodejs_compat`, which is the only flag the app needs.
+      // The date turns on `nodejs_compat`, which TanStack Start needs, so the app sets no flags.
       compatibility: { date: "2026-10-01" },
       // Production is served only on its custom domain; other stages use their workers.dev URL.
       domain: production ? domain : undefined,
@@ -53,7 +51,7 @@ export const App = Cloudflare.Website.Vinext(
       },
     };
   }),
-).pipe(Alchemy.RemovalPolicy.protect(isProduction));
+);
 
 export default Alchemy.Stack(
   "FakerSpotter",
@@ -72,7 +70,13 @@ export default Alchemy.Stack(
           ),
   },
   Effect.gen(function* () {
-    const app = yield* App;
+    const { stage } = yield* Stack;
+    const app = yield* App.pipe(protectProduction);
+
+    // Vinext's cache, which nothing reads anymore. Production still protects it, so removing this declaration now would
+    // fail the plan. Deploying it once without protection lifts that; then delete this block. See decision 0005.
+    if (stage === productionStage) yield* Cloudflare.KV.Namespace("AppIsrCache");
+
     return { url: app.url };
   }),
 );

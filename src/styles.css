@@ -1,0 +1,16 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "@fontsource-variable/inter";
+
+/* Arial scaled to Inter's metrics, so text does not shift while Inter loads. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+  size-adjust: 107.12%;
+}
+
+:root {
+  --bs-body-font-family: "Inter Variable", "Inter Fallback", sans-serif;
+}

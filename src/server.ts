@@ -1,3 +1,9 @@
-import handler from "vinext/server/fetch-handler";
+import handler, { createServerEntry } from "@tanstack/react-start/server-entry";
 
-export default handler;
+import { answerEarly } from "#/lib/http.server";
+
+export default createServerEntry({
+  fetch(request) {
+    return answerEarly(request) ?? handler.fetch(request);
+  },
+});

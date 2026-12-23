@@ -17,8 +17,7 @@ Players work through three escape rooms in the browser, earning points for corre
 
 ## Tech Stack
 
-- [Vinext](https://github.com/cloudflare/vinext) for running the Next.js App Router on Vite.
-- [React](https://react.dev) for the user interface.
+- [TanStack Start](https://tanstack.com/start) and [React](https://react.dev) for routing, server rendering, and the user interface.
 - [React Bootstrap](https://react-bootstrap.github.io) and [Bootstrap](https://getbootstrap.com) for layout, components, and styling.
 - [SWR](https://swr.vercel.app) for loading the quiz content.
 - [React Markdown](https://github.com/remarkjs/react-markdown) for rendering page copy.

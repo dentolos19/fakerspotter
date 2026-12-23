@@ -1,6 +1,6 @@
 # Deployment
 
-[Alchemy](https://alchemy.run) deploys every Cloudflare resource from [`alchemy.run.ts`](../../alchemy.run.ts): the `fakerspotter-app` Worker on `fakerspotter.dennise.me`, built from the Vinext app by `Website.Vinext`, and its `VINEXT_KV_CACHE` namespace. It builds the app and creates or updates everything in one step. See [ADR 0003](../decisions/0003-alchemy-without-infisical.md).
+[Alchemy](https://alchemy.run) deploys every Cloudflare resource from [`alchemy.run.ts`](../../alchemy.run.ts): the `fakerspotter-app` Worker on `fakerspotter.dennise.me`, built from the TanStack Start app by `Website.Vite`. It builds the app and creates or updates everything in one step. See [ADR 0003](../decisions/0003-alchemy-without-infisical.md).
 
 | Command                           | Action                                                               |
 | --------------------------------- | -------------------------------------------------------------------- |
@@ -26,7 +26,9 @@ A push to `main` runs the [Alchemy Deployment workflow](../../.github/workflows/
 
 ## Protection
 
-In the `production` stage, the Worker and its `VINEXT_KV_CACHE` namespace carry a removal policy of `protect`. A plan that would replace or delete either one, including `just environment=production destroy`, fails before anything is applied. To replace or delete one on purpose, remove `protect` from [`alchemy.run.ts`](../../alchemy.run.ts) and deploy first. Other stages are not protected.
+In the `production` stage, the Worker carries a removal policy of `protect`. A plan that would replace or delete it, including `just environment=production destroy`, fails before anything is applied. To replace or delete it on purpose, remove `protect` from [`alchemy.run.ts`](../../alchemy.run.ts) and deploy first. Other stages are not protected.
+
+`AppIsrCache` is a leftover KV namespace from Vinext that waits for one deployment before it can be removed. See [ADR 0005](../decisions/0005-tanstack-start.md).
 
 ## Drift Check
 

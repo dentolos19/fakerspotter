@@ -1,15 +1,13 @@
-"use client";
+import { createFileRoute, Link, useHydrated, useNavigate } from "@tanstack/react-router";
 
-import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-
-import Loading from "#/app/loading";
+import Loading from "#/components/loading";
 import { awardFor } from "#/lib/awards";
-import settings, { useHydrated } from "#/lib/settings";
+import settings from "#/lib/settings";
 
-export default function Page() {
-  const router = useRouter();
+export const Route = createFileRoute("/finish")({ component: Page });
+
+function Page() {
+  const navigate = useNavigate();
   const hydrated = useHydrated();
 
   if (!hydrated) return <Loading />;
@@ -26,14 +24,14 @@ export default function Page() {
     settings.isRoom1Completed = false;
     settings.isRoom2Completed = false;
     settings.isRoom3Completed = false;
-    router.push("/");
+    void navigate({ to: "/" });
   };
 
   return (
     <main className={"d-flex flex-column align-items-center"}>
       <h1>Congratulations!</h1>
       <div className={"d-flex flex-column align-items-center"}>
-        <Image alt={award.title} src={award.image} width={256} height={256} />
+        <img alt={award.title} src={award.image} width={256} height={256} />
         <h5 className={currentScore >= 1000 ? "mt-4" : undefined}>{award.title}</h5>
       </div>
       <p>
@@ -43,7 +41,7 @@ export default function Page() {
         <button className={"btn btn-danger"} onClick={resetHandler}>
           Reset
         </button>
-        <Link className={"btn btn-secondary"} href={"/"}>
+        <Link className={"btn btn-secondary"} to={"/"} activeOptions={{ exact: true }}>
           Back
         </Link>
       </div>
