@@ -28,8 +28,6 @@ A push to `main` runs the [Alchemy Deployment workflow](../../.github/workflows/
 
 In the `production` stage, the Worker carries a removal policy of `protect`. A plan that would replace or delete it, including `just environment=production destroy`, fails before anything is applied. To replace or delete it on purpose, remove `protect` from [`alchemy.run.ts`](../../alchemy.run.ts) and deploy first. Other stages are not protected.
 
-`AppIsrCache` is a leftover KV namespace from Vinext that waits for one deployment before it can be removed. See [ADR 0005](../decisions/0005-tanstack-start.md).
-
 ## Drift Check
 
 The [Alchemy Drift Check workflow](../../.github/workflows/drift.yml) runs every Saturday at 00:00 UTC and on demand. It runs `just drift`, which compares the `production` stage with Cloudflare, so a dashboard edit to the Worker or its domain shows up. The command never repairs. It exits with 2 when it finds drift and 3 when it cannot check a resource, and either fails the job and emails the owner. The workflow uses the same deployment credentials as the deployment workflow but not the `Production` environment. To repair drift, review `just plan` and run `just deploy`.

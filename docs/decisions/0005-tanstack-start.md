@@ -18,14 +18,11 @@ Faker Spotter ran its Next.js App Router code on Vinext, while the owner's other
 
 ### Cache Namespace
 
-Vinext also created a KV namespace, `AppIsrCache`, which production protects. Alchemy refuses a plan that drops a protected resource, so removing it in the same deployment would fail. The stack declares it once without protection, in production only. The first deployment lifts the protection, and the next one can delete it:
-
-1. Deploy this change. The plan updates `App` and leaves `AppIsrCache` as it is.
-2. Delete the `AppIsrCache` line from [`alchemy.run.ts`](../../alchemy.run.ts) and deploy again. The plan deletes the namespace, which held only rendered pages.
+Vinext also created a KV namespace, `AppIsrCache`, which production protected. Alchemy refuses a plan that drops a protected resource, so removing it took two deployments: the first declared it without protection, and the second dropped the declaration and deleted it. It held only rendered pages.
 
 ## Consequences
 
 - The app shares its structure and tooling with the other TanStack Start apps.
 - `just install` generates `src/routeTree.gen.ts`, which is not committed.
 - Pages render on every request instead of coming from a cache. They read no data, so this costs little.
-- Rolling back means reverting this change and deploying before step 2. After it, Vinext gets a new, empty namespace.
+- Rolling back means reverting this change and deploying. Vinext then gets a new, empty namespace.

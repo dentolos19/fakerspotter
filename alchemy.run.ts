@@ -70,12 +70,7 @@ export default Alchemy.Stack(
           ),
   },
   Effect.gen(function* () {
-    const { stage } = yield* Stack;
     const app = yield* App.pipe(protectProduction);
-
-    // Vinext's cache, which nothing reads anymore. Production still protects it, so removing this declaration now would
-    // fail the plan. Deploying it once without protection lifts that; then delete this block. See decision 0005.
-    if (stage === productionStage) yield* Cloudflare.KV.Namespace("AppIsrCache");
 
     return { url: app.url };
   }),
