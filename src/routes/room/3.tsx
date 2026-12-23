@@ -5,10 +5,11 @@ import LoadError from "#/components/load-error";
 import Loading from "#/components/loading";
 import RoomContainer from "#/components/room-container";
 import { type NewsDocument, useNewsQuestions } from "#/lib/database";
+import { scoreAnswer } from "#/lib/rooms";
 import settings from "#/lib/settings";
-import { generateRandom, pickRandom } from "#/lib/utilities";
+import { pickRandom } from "#/lib/utilities";
 
-const MAX_POINTS = 500;
+const RULES = { maxPenalty: 100, points: 500, questions: 5 };
 
 export const Route = createFileRoute("/room/3")({ component: Page });
 
@@ -18,14 +19,15 @@ function Page() {
 
   const [question, setQuestion] = useState<NewsDocument>();
   const [currentCount, setCurrentCount] = useState(0);
-  const [currentPoints, setCurrentPoints] = useState(MAX_POINTS);
+  const [currentPoints, setCurrentPoints] = useState(RULES.points);
 
-  const { data: questions, error } = useNewsQuestions();
+  const { data: questions, error, isValidating, mutate } = useNewsQuestions();
   const initialQuestion = useMemo(() => (questions ? pickRandom(questions) : undefined), [questions]);
   const currentQuestion = question ?? initialQuestion;
 
   if (!hydrated) return <Loading />;
-  if ((error && !questions) || questions?.length === 0) return <LoadError />;
+  if ((error && !questions) || questions?.length === 0)
+    return <LoadError pending={isValidating} onRetry={() => void mutate()} />;
   if (!currentQuestion || !questions) return <Loading />;
 
   if (settings.isRoom3Completed) {
@@ -41,25 +43,24 @@ function Page() {
   const answerHandler = (answeredFake: boolean) => {
     if (settings.isRoom3Completed) return;
     const correct = currentQuestion.isFake === answeredFake;
-    const nextCount = correct ? currentCount + 1 : currentCount;
-    const nextPoints = correct ? currentPoints : currentPoints - generateRandom(0, 100);
+    const next = scoreAnswer(RULES, { count: currentCount, points: currentPoints }, correct);
 
-    if (nextCount >= 5 || nextPoints < 100) {
-      settings.score += nextPoints;
+    if (next.finished) {
+      settings.score += next.points;
       settings.isRoom3Completed = true;
       void navigate({ to: "/finish" });
       return;
     }
 
-    setCurrentCount(nextCount);
-    setCurrentPoints(nextPoints);
+    setCurrentCount(next.count);
+    setCurrentPoints(next.points);
     setQuestion(pickRandom(questions));
   };
 
   return (
     <RoomContainer
       className={"text-center"}
-      title={`Room 3: Spot the fake news! (${currentCount}/5) | ${MAX_POINTS} room points → ${currentPoints} current points | ${currentScore} total score`}
+      title={`Room 3: Spot the fake news! (${currentCount}/${RULES.questions}) | ${RULES.points} room points → ${currentPoints} current points | ${currentScore} total score`}
     >
       <h5>{currentQuestion.headline}</h5>
       <img className={"img-fluid my-2 rounded"} alt={"News Image"} src={currentQuestion.imageUrl} />

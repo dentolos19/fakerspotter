@@ -5,12 +5,13 @@ import LoadError from "#/components/load-error";
 import Loading from "#/components/loading";
 import RoomContainer from "#/components/room-container";
 import { type ClosedHeadlineDocument, useClosedHeadlineQuestions } from "#/lib/database";
+import { scoreAnswer } from "#/lib/rooms";
 import settings from "#/lib/settings";
-import { generateRandom, pickRandom } from "#/lib/utilities";
+import { pickRandom } from "#/lib/utilities";
 
 // TODO: add multiple headline questions
 
-const MAX_POINTS = 200;
+const RULES = { maxPenalty: 40, points: 200, questions: 5 };
 
 export const Route = createFileRoute("/room/2")({ component: Page });
 
@@ -20,14 +21,15 @@ function Page() {
 
   const [question, setQuestion] = useState<ClosedHeadlineDocument>();
   const [currentCount, setCurrentCount] = useState(0);
-  const [currentPoints, setCurrentPoints] = useState(MAX_POINTS);
+  const [currentPoints, setCurrentPoints] = useState(RULES.points);
 
-  const { data: questions, error } = useClosedHeadlineQuestions();
+  const { data: questions, error, isValidating, mutate } = useClosedHeadlineQuestions();
   const initialQuestion = useMemo(() => (questions ? pickRandom(questions) : undefined), [questions]);
   const currentQuestion = question ?? initialQuestion;
 
   if (!hydrated) return <Loading />;
-  if ((error && !questions) || questions?.length === 0) return <LoadError />;
+  if ((error && !questions) || questions?.length === 0)
+    return <LoadError pending={isValidating} onRetry={() => void mutate()} />;
   if (!currentQuestion || !questions) return <Loading />;
 
   if (settings.isRoom2Completed) {
@@ -43,24 +45,23 @@ function Page() {
   const answerHandler = (answeredFake: boolean) => {
     if (settings.isRoom2Completed) return;
     const correct = currentQuestion.isFake === answeredFake;
-    const nextCount = correct ? currentCount + 1 : currentCount;
-    const nextPoints = correct ? currentPoints : currentPoints - generateRandom(0, 40);
+    const next = scoreAnswer(RULES, { count: currentCount, points: currentPoints }, correct);
 
-    if (nextCount >= 5 || nextPoints < 100) {
-      settings.score += nextPoints;
+    if (next.finished) {
+      settings.score += next.points;
       settings.isRoom2Completed = true;
       void navigate({ to: "/room/3" });
       return;
     }
 
-    setCurrentCount(nextCount);
-    setCurrentPoints(nextPoints);
+    setCurrentCount(next.count);
+    setCurrentPoints(next.points);
     setQuestion(pickRandom(questions));
   };
 
   return (
     <RoomContainer
-      title={`Room 2: Spot the fake headline! (${currentCount}/5) | ${MAX_POINTS} room points → ${currentPoints} current points | ${currentScore} total score`}
+      title={`Room 2: Spot the fake headline! (${currentCount}/${RULES.questions}) | ${RULES.points} room points → ${currentPoints} current points | ${currentScore} total score`}
     >
       <h5>{currentQuestion.headline}</h5>
       <div className={"btn-group"}>

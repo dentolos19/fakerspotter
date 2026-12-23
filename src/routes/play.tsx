@@ -12,8 +12,8 @@ export const Route = createFileRoute("/play")({ component: Page });
 function Page() {
   const navigate = useNavigate();
 
-  const { data: text, error } = useSWR("/assets/intro.md", fetchText);
-  if (error && text === undefined) return <LoadError />;
+  const { data: text, error, isValidating, mutate } = useSWR("/assets/intro.md", fetchText);
+  if (error && text === undefined) return <LoadError pending={isValidating} onRetry={() => void mutate()} />;
   if (text === undefined) return <Loading />;
 
   const startHandler = () => {

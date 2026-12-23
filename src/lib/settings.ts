@@ -1,9 +1,7 @@
 class Settings {
   // score
   get score() {
-    const value = localStorage.getItem("score");
-    if (!value) return 0;
-    return parseInt(value);
+    return Number.parseInt(localStorage.getItem("score") ?? "", 10) || 0;
   }
   set score(value: number) {
     localStorage.setItem("score", value.toString());

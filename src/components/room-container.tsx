@@ -4,7 +4,7 @@ import { useTips } from "#/lib/database";
 import { pickRandom } from "#/lib/utilities";
 
 export default function RoomContainer({
-  className,
+  className = "",
   title,
   children,
 }: {

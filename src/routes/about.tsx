@@ -9,8 +9,8 @@ import { fetchText } from "#/lib/database";
 export const Route = createFileRoute("/about")({ component: Page });
 
 function Page() {
-  const { data: text, error } = useSWR("/assets/about.md", fetchText);
-  if (error && text === undefined) return <LoadError />;
+  const { data: text, error, isValidating, mutate } = useSWR("/assets/about.md", fetchText);
+  if (error && text === undefined) return <LoadError pending={isValidating} onRetry={() => void mutate()} />;
   if (text === undefined) return <Loading />;
 
   return (

@@ -14,3 +14,12 @@ test("text requests return content and reject unsuccessful responses", async () 
     fetch.mockRestore();
   }
 });
+
+test("every room has questions and every news image exists", async () => {
+  const load = (name: string) => Bun.file(`public/database/${name}.json`).json();
+  const [statements, headlines, news, tips] = await Promise.all(
+    ["statements", "headlines-closed", "news", "tips"].map(load),
+  );
+  for (const list of [statements, headlines, news, tips]) expect(list.length).toBeGreaterThan(0);
+  for (const { imageUrl } of news) expect(await Bun.file(`public${imageUrl}`).exists()).toBe(true);
+});
