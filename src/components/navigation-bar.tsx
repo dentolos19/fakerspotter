@@ -1,22 +1,19 @@
-import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Container, Nav, Navbar } from "react-bootstrap";
 
 export default function NavigationBar() {
-  const [expanded, setExpanded] = useState(false);
-
   return (
-    <Navbar className={"border-bottom"} expand={"lg"} expanded={expanded} onToggle={setExpanded}>
+    <Navbar className={"border-bottom"} expand>
       <Container>
-        <Navbar.Brand href={"/"}>
-          <img alt={""} src={"/icon.png"} width={32} />
+        <Link className={"navbar-brand fw-semibold"} to={"/"} activeOptions={{ exact: true }}>
+          <img alt={""} src={"/icon.png"} width={32} height={32} />
           <span className={"ms-2"}>Faker Spotter</span>
-        </Navbar.Brand>
-        <Navbar.Toggle aria-controls="navigation" aria-expanded={expanded} />
-        <Navbar.Collapse id="navigation">
-          <Nav className={"justify-content-end w-100"}>
-            <Nav.Link href={"/about"}>About</Nav.Link>
-          </Nav>
-        </Navbar.Collapse>
+        </Link>
+        <Nav className={"ms-auto"}>
+          <Link className={"nav-link"} to={"/about"}>
+            About
+          </Link>
+        </Nav>
       </Container>
     </Navbar>
   );

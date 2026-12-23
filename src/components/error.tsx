@@ -1,27 +1,32 @@
 import { type ErrorComponentProps, Link, useRouter } from "@tanstack/react-router";
 
+import StatusPage from "#/components/status-page";
+
 export default function ErrorPage({ reset }: ErrorComponentProps) {
   const router = useRouter();
 
   return (
-    <main className={"d-flex flex-column align-items-center mt-4 text-center"}>
-      <h1>Something Went Wrong</h1>
-      <p>This page failed to load. Try again, or return to the home page.</p>
-      <div className={"btn-group"}>
-        <button
-          type="button"
-          className={"btn btn-primary"}
-          onClick={() => {
-            void router.invalidate();
-            reset();
-          }}
-        >
-          Try Again
-        </button>
-        <Link className={"btn btn-secondary"} to={"/"} activeOptions={{ exact: true }}>
-          Home
-        </Link>
-      </div>
-    </main>
+    <StatusPage
+      title="Something Went Wrong"
+      action={
+        <>
+          <button
+            type="button"
+            className={"btn btn-primary btn-lg"}
+            onClick={() => {
+              void router.invalidate();
+              reset();
+            }}
+          >
+            Try Again
+          </button>
+          <Link className={"btn btn-outline-secondary btn-lg"} to={"/"} activeOptions={{ exact: true }}>
+            Home
+          </Link>
+        </>
+      }
+    >
+      This page failed to load. Try again, or return to the home page.
+    </StatusPage>
   );
 }

@@ -1,12 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import ReactMarkdown from "react-markdown";
 import useSWR from "swr";
 
 import LoadError from "#/components/load-error";
 import Loading from "#/components/loading";
+import PageText from "#/components/page-text";
 import { fetchText } from "#/lib/database";
 
-export const Route = createFileRoute("/about")({ component: Page });
+export const Route = createFileRoute("/about")({
+  head: () => ({ meta: [{ title: "About | Faker Spotter" }] }),
+  component: Page,
+});
 
 function Page() {
   const { data: text, error, isValidating, mutate } = useSWR("/assets/about.md", fetchText);
@@ -15,10 +18,10 @@ function Page() {
 
   return (
     <main>
-      <h1 className={"visually-hidden"}>About</h1>
-      <ReactMarkdown>{text}</ReactMarkdown>
-      <div className={"d-flex justify-content-center"}>
-        <Link className={"btn btn-secondary"} to={"/"} activeOptions={{ exact: true }}>
+      <h1 className={"fw-bold mb-3"}>About</h1>
+      <PageText>{text}</PageText>
+      <div className={"mt-4"}>
+        <Link className={"btn btn-outline-secondary"} to={"/"} activeOptions={{ exact: true }}>
           Back
         </Link>
       </div>

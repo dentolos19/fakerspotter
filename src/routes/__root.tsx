@@ -31,9 +31,9 @@ export const Route = createRootRoute({
         <HeadContent />
       </head>
       <body>
-        <div className={"d-flex flex-column vh-100"}>
+        <div className={"d-flex flex-column min-vh-100"}>
           <NavigationBar />
-          <div className="container h-100 py-4">{children}</div>
+          <div className="page container flex-grow-1 d-flex flex-column py-4 py-lg-5">{children}</div>
         </div>
         <Scripts />
       </body>
