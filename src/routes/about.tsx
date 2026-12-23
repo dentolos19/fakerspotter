@@ -15,6 +15,7 @@ function Page() {
 
   return (
     <main>
+      <h1 className={"visually-hidden"}>About</h1>
       <ReactMarkdown>{text}</ReactMarkdown>
       <div className={"d-flex justify-content-center"}>
         <Link className={"btn btn-secondary"} to={"/"} activeOptions={{ exact: true }}>

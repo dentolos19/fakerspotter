@@ -1,6 +1,9 @@
 import { createFileRoute, Link, useHydrated, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+import { Modal } from "react-bootstrap";
 
 import Loading from "#/components/loading";
+import RoomClosed from "#/components/room-closed";
 import { awardFor } from "#/lib/awards";
 import settings from "#/lib/settings";
 
@@ -9,11 +12,12 @@ export const Route = createFileRoute("/finish")({ component: Page });
 function Page() {
   const navigate = useNavigate();
   const hydrated = useHydrated();
+  const [confirming, setConfirming] = useState(false);
 
   if (!hydrated) return <Loading />;
 
   if (!(settings.isRoom1Completed && settings.isRoom2Completed && settings.isRoom3Completed)) {
-    return <div className={"alert alert-danger"}>Please complete all rooms.</div>;
+    return <RoomClosed title="Finish">Please complete all rooms.</RoomClosed>;
   }
 
   const currentScore = settings.score;
@@ -32,19 +36,35 @@ function Page() {
       <h1>Congratulations!</h1>
       <div className={"d-flex flex-column align-items-center"}>
         <img alt={award.title} src={award.image} width={256} height={256} />
-        <h5 className={currentScore >= 1000 ? "mt-4" : undefined}>{award.title}</h5>
+        <h2 className={currentScore >= 1000 ? "h5 mt-4" : "h5"}>{award.title}</h2>
       </div>
       <p>
         {"You've"} scored {currentScore} points!
       </p>
       <div className={"btn-group"}>
-        <button className={"btn btn-danger"} onClick={resetHandler}>
+        <button type="button" className={"btn btn-danger"} onClick={() => setConfirming(true)}>
           Reset
         </button>
         <Link className={"btn btn-secondary"} to={"/"} activeOptions={{ exact: true }}>
           Back
         </Link>
       </div>
+      <Modal centered show={confirming} onHide={() => setConfirming(false)} aria-labelledby="reset-title">
+        <Modal.Header>
+          <Modal.Title as="h2" className={"h5"} id="reset-title">
+            Reset Progress?
+          </Modal.Title>
+        </Modal.Header>
+        <Modal.Body>This clears your score and completed rooms on this device.</Modal.Body>
+        <Modal.Footer>
+          <button type="button" className={"btn btn-secondary"} onClick={() => setConfirming(false)}>
+            Cancel
+          </button>
+          <button type="button" className={"btn btn-danger"} onClick={resetHandler}>
+            Reset
+          </button>
+        </Modal.Footer>
+      </Modal>
     </main>
   );
 }

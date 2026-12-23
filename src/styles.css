@@ -14,3 +14,10 @@
 :root {
   --bs-body-font-family: "Inter Variable", "Inter Fallback", sans-serif;
 }
+
+/* Bootstrap buttons are 38px tall, below a comfortable touch target. */
+@media (max-width: 991.98px) {
+  .btn {
+    --bs-btn-padding-y: 0.4375rem;
+  }
+}

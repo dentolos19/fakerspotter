@@ -1,6 +1,7 @@
 export default function LoadError({ pending, onRetry }: { pending: boolean; onRetry: () => void }) {
   return (
     <main>
+      <h1 className="visually-hidden">Loading Failed</h1>
       <div className="alert alert-danger" role="alert">
         Unable to load this content. Check your connection and try again.
       </div>

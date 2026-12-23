@@ -30,6 +30,7 @@ function Page() {
 
   return (
     <main>
+      <h1 className={"visually-hidden"}>How to Play</h1>
       <ReactMarkdown>{text}</ReactMarkdown>
       <div className={"d-flex justify-content-center"}>
         <div className={"btn-group"}>

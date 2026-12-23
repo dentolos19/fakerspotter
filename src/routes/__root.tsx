@@ -11,6 +11,10 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Faker Spotter" },
+      {
+        name: "description",
+        content: "Learn how to spot fake news and protect yourself online by playing through three escape rooms.",
+      },
     ],
     links: [
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },

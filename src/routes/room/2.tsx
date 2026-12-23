@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 
 import LoadError from "#/components/load-error";
 import Loading from "#/components/loading";
+import RoomClosed from "#/components/room-closed";
 import RoomContainer from "#/components/room-container";
 import { type ClosedHeadlineDocument, useClosedHeadlineQuestions } from "#/lib/database";
 import { scoreAnswer } from "#/lib/rooms";
@@ -33,11 +34,11 @@ function Page() {
   if (!currentQuestion || !questions) return <Loading />;
 
   if (settings.isRoom2Completed) {
-    return <div className={"alert alert-danger"}>You have already completed this room.</div>;
+    return <RoomClosed title="Room 2">You have already completed this room.</RoomClosed>;
   }
 
   if (!settings.isRoom1Completed) {
-    return <div className={"alert alert-danger"}>Please complete the previous room.</div>;
+    return <RoomClosed title="Room 2">Please complete the previous room.</RoomClosed>;
   }
 
   const currentScore = settings.score;
@@ -63,9 +64,10 @@ function Page() {
     <RoomContainer
       title={`Room 2: Spot the fake headline! (${currentCount}/${RULES.questions}) | ${RULES.points} room points → ${currentPoints} current points | ${currentScore} total score`}
     >
-      <h5>{currentQuestion.headline}</h5>
+      <h2 className={"h5"}>{currentQuestion.headline}</h2>
       <div className={"btn-group"}>
         <button
+          type="button"
           className={"btn btn-primary"}
           onClick={() => {
             answerHandler(false);
@@ -74,6 +76,7 @@ function Page() {
           True
         </button>
         <button
+          type="button"
           className={"btn btn-secondary"}
           onClick={() => {
             answerHandler(true);

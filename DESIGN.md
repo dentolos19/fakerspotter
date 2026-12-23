@@ -7,7 +7,7 @@
 
 ## Styling
 
-- [`src/styles.css`](src/styles.css) imports the compiled Bootstrap stylesheet and sets only the body font.
+- [`src/styles.css`](src/styles.css) imports the compiled Bootstrap stylesheet, sets the body font, and makes buttons 40 px tall on small screens for touch.
 - Style elements with Bootstrap utility and component classes, such as `card`, `alert`, `btn-group`, and `d-flex`, instead of custom CSS.
 
 ## Tokens
@@ -24,5 +24,7 @@
 ## Components
 
 - Answer choices are Bootstrap buttons in a `btn-group`.
-- Errors and blocked states use `alert alert-danger`, and [`src/components/load-error.tsx`](src/components/load-error.tsx) handles failed content loads.
+- Errors and blocked states use `alert alert-danger` with one button for the next step: [`src/components/load-error.tsx`](src/components/load-error.tsx) offers Try Again, and [`src/components/room-closed.tsx`](src/components/room-closed.tsx) offers Play.
+- Actions that delete progress ask for confirmation in a React Bootstrap `Modal`.
+- Every page has one `h1`. Pages without a visible title use `visually-hidden`.
 - Award images are SVG files in `public/assets/`.

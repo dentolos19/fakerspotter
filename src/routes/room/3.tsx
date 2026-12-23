@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 
 import LoadError from "#/components/load-error";
 import Loading from "#/components/loading";
+import RoomClosed from "#/components/room-closed";
 import RoomContainer from "#/components/room-container";
 import { type NewsDocument, useNewsQuestions } from "#/lib/database";
 import { scoreAnswer } from "#/lib/rooms";
@@ -31,11 +32,11 @@ function Page() {
   if (!currentQuestion || !questions) return <Loading />;
 
   if (settings.isRoom3Completed) {
-    return <div className={"alert alert-danger"}>You have already completed this room.</div>;
+    return <RoomClosed title="Room 3">You have already completed this room.</RoomClosed>;
   }
 
   if (!(settings.isRoom1Completed && settings.isRoom2Completed)) {
-    return <div className={"alert alert-danger"}>Please complete the previous room(s).</div>;
+    return <RoomClosed title="Room 3">Please complete the previous room(s).</RoomClosed>;
   }
 
   const currentScore = settings.score;
@@ -62,11 +63,12 @@ function Page() {
       className={"text-center"}
       title={`Room 3: Spot the fake news! (${currentCount}/${RULES.questions}) | ${RULES.points} room points → ${currentPoints} current points | ${currentScore} total score`}
     >
-      <h5>{currentQuestion.headline}</h5>
+      <h2 className={"h5"}>{currentQuestion.headline}</h2>
       <img className={"img-fluid my-2 rounded"} alt={"News Image"} src={currentQuestion.imageUrl} />
       <p>{currentQuestion.background}</p>
       <div className={"btn-group"}>
         <button
+          type="button"
           className={"btn btn-success"}
           onClick={() => {
             answerHandler(false);
@@ -75,6 +77,7 @@ function Page() {
           Real
         </button>
         <button
+          type="button"
           className={"btn btn-danger"}
           onClick={() => {
             answerHandler(true);

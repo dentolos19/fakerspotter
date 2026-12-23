@@ -15,7 +15,7 @@ Faker Spotter is an interactive online toolkit that teaches students how to iden
 - **Room 2**: Players judge whether a headline is true or fake. The room is worth up to 200 points over 5 questions.
 - **Room 3**: Players judge whether a news article with an image is real or fake. The room is worth up to 500 points over 5 questions.
 - **Scoring**: Each wrong answer deducts a random number of points from the room total. A room ends when the player answers enough questions correctly or the room total drops below 100, and the remaining points are added to the score.
-- **Awards**: The finish page shows an award based on the total score, from Cyberwellness Novice to Cyberwellness Arcane Champion. See [`src/lib/awards.ts`](src/lib/awards.ts). Players can reset their progress and play again.
+- **Awards**: The finish page shows an award based on the total score, from Cyberwellness Novice to Cyberwellness Arcane Champion. See [`src/lib/awards.ts`](src/lib/awards.ts). Players can reset their progress, after confirming, and play again.
 - **Tips**: Each room shows a random cyberwellness tip from [`public/database/tips.json`](public/database/tips.json).
 - **About**: The about page renders [`public/assets/about.md`](public/assets/about.md).
 
