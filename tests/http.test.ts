@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test";
 
-import { answerEarly, secureResponse } from "#/lib/http.server";
+import { preflight, secureResponse } from "#/lib/http.server";
 
-const answer = (path: string, method = "GET") => answerEarly(new Request(`https://example.com${path}`, { method }));
+const answer = (path: string, method = "GET") => preflight(new Request(`https://example.com${path}`, { method }));
 
 test("pages reach the router", () => {
   for (const path of ["/", "/about", "/room/1?x=/"]) expect(answer(path)).toBeUndefined();
