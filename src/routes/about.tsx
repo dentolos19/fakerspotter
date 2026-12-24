@@ -4,7 +4,7 @@ import useSWR from "swr";
 import LoadError from "#/components/load-error";
 import Loading from "#/components/loading";
 import PageText from "#/components/page-text";
-import { fetchText } from "#/lib/database";
+import { fetchText } from "#/lib/client";
 
 export const Route = createFileRoute("/about")({
   head: () => ({ meta: [{ title: "About | Faker Spotter" }] }),

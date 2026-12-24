@@ -1,8 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
+import useSWR from "swr";
 
-import Room from "#/components/room";
-import { useStatementQuestions } from "#/lib/database";
+import { fetchJson } from "#/lib/client";
 import { ROOMS } from "#/lib/rooms";
+
+import Room from "./-components/room";
+
+type Statement = {
+  statement: string;
+  isOpinion: boolean;
+};
 
 export const Route = createFileRoute("/room/1")({
   head: () => ({ meta: [{ title: "Room 1 | Faker Spotter" }] }),
@@ -13,7 +20,7 @@ function Page() {
   return (
     <Room
       room={ROOMS[1]}
-      source={useStatementQuestions()}
+      source={useSWR<Statement[]>("/database/statements.json", fetchJson)}
       answers={["Fact", "Opinion"]}
       isTrue={(question) => !question.isOpinion}
       textOf={(question) => question.statement}

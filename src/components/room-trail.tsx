@@ -2,7 +2,7 @@ import { ROOMS } from "#/lib/rooms";
 import settings from "#/lib/settings";
 
 /** The three rooms in order, with a check on each one that is complete. */
-export default function RoomTrail({ className = "", hydrated }: { className?: string; hydrated: boolean }) {
+export default function RoomTrail({ className, hydrated }: { className: string; hydrated: boolean }) {
   return (
     <ol className={`list-unstyled d-flex flex-wrap gap-2 mb-0 ${className}`}>
       {Object.values(ROOMS).map(({ name, number }) => {

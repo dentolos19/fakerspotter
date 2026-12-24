@@ -1,6 +1,6 @@
 import { expect, spyOn, test } from "bun:test";
 
-import { fetchText } from "#/lib/database";
+import { fetchText } from "#/lib/client";
 
 test("text requests return content and reject unsuccessful responses", async () => {
   const fetch = spyOn(globalThis, "fetch");

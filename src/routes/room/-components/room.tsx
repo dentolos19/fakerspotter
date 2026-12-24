@@ -1,18 +1,17 @@
 import { Link, useHydrated } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import type { SWRResponse } from "swr";
+import useSWR, { type SWRResponse } from "swr";
 
 import LoadError from "#/components/load-error";
 import Loading from "#/components/loading";
 import RoomClosed from "#/components/room-closed";
 import RoomTrail from "#/components/room-trail";
 import StatusPage from "#/components/status-page";
-import { useTips } from "#/lib/database";
-import { focusOnMount } from "#/lib/focus";
+import { fetchJson } from "#/lib/client";
 import { nextStep } from "#/lib/progress";
 import { answerQuestion, nextQuestion, restoreRoom, type RoomDetails, saveRoom, startRoom } from "#/lib/rooms";
 import settings from "#/lib/settings";
-import { pickRandom } from "#/lib/utilities";
+import { focusOnMount, pickRandom } from "#/lib/utils";
 
 type RoomProps<Question> = {
   room: RoomDetails;
@@ -22,7 +21,7 @@ type RoomProps<Question> = {
   isTrue: (question: Question) => boolean;
   textOf: (question: Question) => string;
   /** Tells the player why, once they have answered. */
-  explanationOf?: (question: Question) => string | undefined;
+  explanationOf: (question: Question) => string | undefined;
   /** What a question shows below its text. */
   children?: (question: Question) => React.ReactNode;
 };
@@ -61,7 +60,7 @@ function Game<Question>({
   const [leaving, setLeaving] = useState(false);
   const answerOf = (question: Question) => (isTrue(question) ? answers[0] : answers[1]);
 
-  const { data: tips } = useTips();
+  const { data: tips } = useSWR<string[]>("/database/tips.json", fetchJson);
   const tip = useMemo(() => (tips ? pickRandom(tips) : undefined), [tips]);
 
   if (closed === "completed")
@@ -73,7 +72,7 @@ function Game<Question>({
     const step = nextStep();
     const endedEarly = room.count < details.questions;
     // Room 1 gives every fact the same reason, so each reason is only written once.
-    const reasons = room.missed.map((question) => explanationOf?.(question));
+    const reasons = room.missed.map((question) => explanationOf(question));
     return (
       <StatusPage
         focusTitle
@@ -117,7 +116,7 @@ function Game<Question>({
   const { question, result } = room;
   const answer = answerOf(question);
   const atRisk = !room.finished && room.points - details.maxPenalty < 100;
-  const explanation = explanationOf?.(question);
+  const explanation = explanationOf(question);
 
   const answerHandler = (picked: string) => {
     const answered = answerQuestion(details, room, picked === answer);

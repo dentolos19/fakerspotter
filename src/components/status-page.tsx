@@ -1,4 +1,4 @@
-import { focusOnMount } from "#/lib/focus";
+import { focusOnMount } from "#/lib/utils";
 
 /** A page that only explains what happened and offers the next step, such as an error or a closed room. */
 export default function StatusPage({

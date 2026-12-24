@@ -1,4 +1,4 @@
-import { generateRandom, pickRandom } from "#/lib/utilities";
+import { generateRandom, pickRandom } from "#/lib/utils";
 
 export type RoomNumber = 1 | 2 | 3;
 
@@ -69,7 +69,7 @@ export function answerQuestion<Question>(
 export function nextQuestion<Question>(room: RoomState<Question>, questions: Question[]): RoomState<Question> {
   const unseen = questions.filter((question) => !room.seen.includes(question));
   const others = questions.filter((question) => question !== room.question);
-  const question = pickRandom([unseen, others, questions].find((list) => list.length > 0) ?? questions);
+  const question = pickRandom([unseen, others].find((list) => list.length > 0) ?? questions);
   const seen = unseen.length > 0 ? [...room.seen, question] : [question];
   return { ...room, question, result: undefined, seen };
 }

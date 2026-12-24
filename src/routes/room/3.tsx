@@ -1,9 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import useSWR from "swr";
 
-import Room from "#/components/room";
-import { useNewsQuestions } from "#/lib/database";
+import { fetchJson } from "#/lib/client";
 import { ROOMS } from "#/lib/rooms";
+
+import Room from "./-components/room";
+
+type News = {
+  imageUrl: string;
+  imageAlt: string;
+  headline: string;
+  background: string;
+  /** Why the news is real or fake, where a fact check or official source settles it. */
+  explanation?: string;
+  isFake: boolean;
+};
 
 export const Route = createFileRoute("/room/3")({
   head: () => ({ meta: [{ title: "Room 3 | Faker Spotter" }] }),
@@ -31,7 +43,7 @@ function Page() {
   return (
     <Room
       room={ROOMS[3]}
-      source={useNewsQuestions()}
+      source={useSWR<News[]>("/database/news.json", fetchJson)}
       answers={["Real", "Fake"]}
       isTrue={(question) => !question.isFake}
       textOf={(question) => question.headline}

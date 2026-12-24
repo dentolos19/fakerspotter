@@ -7,7 +7,7 @@ export const AWARDS = [
 ];
 
 export function awardFor(score: number) {
-  return AWARDS.find((award) => score >= award.minimum) ?? AWARDS[AWARDS.length - 1];
+  return AWARDS.filter((award) => score >= award.minimum)[0];
 }
 
 /** The award above the one a score earns, if there is one. */

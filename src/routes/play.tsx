@@ -5,7 +5,7 @@ import AwardList from "#/components/award-list";
 import LoadError from "#/components/load-error";
 import Loading from "#/components/loading";
 import PageText from "#/components/page-text";
-import { fetchText } from "#/lib/database";
+import { fetchText } from "#/lib/client";
 import { nextStep } from "#/lib/progress";
 import { ROOMS } from "#/lib/rooms";
 import settings from "#/lib/settings";
