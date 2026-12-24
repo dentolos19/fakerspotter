@@ -38,4 +38,4 @@ The logo is a newspaper with a FAKE stamp, and the interface borrows both. Pages
 - Every page has one visible `h1` and its own document title.
 - Buttons and navigation links are at least 44 px tall on small or touch screens.
 - When a control disappears after use, focus moves to what replaced it: Next Question after an answer, then the new question.
-- The stamp's motion is off with reduced motion.
+- All motion is off with reduced motion: the stamp, the next question, the progress bar, and the fade between pages.

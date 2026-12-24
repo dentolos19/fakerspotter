@@ -34,6 +34,10 @@
   --bs-btn-font-weight: 600;
 }
 
+.btn:active {
+  translate: 0 2px;
+}
+
 .btn-lg {
   --bs-btn-border-radius: var(--bs-border-radius-lg);
 }
@@ -112,6 +116,7 @@ h1 {
 .page {
   max-width: 45rem;
   overflow-x: clip;
+  view-transition-name: content;
 }
 
 .page:has(.cover) {
@@ -162,6 +167,35 @@ h1 {
   }
 }
 
+/* The next question slides in from the side, and an answer opens below it. */
+@media (prefers-reduced-motion: no-preference) {
+  .btn {
+    transition:
+      background-color 150ms,
+      border-color 150ms,
+      translate 100ms;
+  }
+
+  .meter span:empty {
+    transition: background-size 300ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .question {
+    animation: question-enter 240ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .answer {
+    animation: page-enter 240ms cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+@keyframes question-enter {
+  from {
+    opacity: 0;
+    translate: 1.5rem 0;
+  }
+}
+
 @keyframes stamp {
   from {
     opacity: 0;
@@ -195,8 +229,15 @@ h1 {
   background-color: var(--bs-border-color);
 }
 
+/* A correct answer fills its part from the left. */
+.meter span:empty {
+  background-image: linear-gradient(var(--bs-primary), var(--bs-primary));
+  background-repeat: no-repeat;
+  background-size: 0 100%;
+}
+
 .meter span.filled:empty {
-  background-color: var(--bs-primary);
+  background-size: 100% 100%;
 }
 
 /* Digits of one width keep the room titles aligned. */
@@ -273,5 +314,44 @@ h1 {
     min-height: 2.75rem;
     margin: -0.5rem;
     padding: 0.75rem;
+  }
+}
+
+/* Moving between pages fades the content, while everything around it stays in place. */
+::view-transition-old(root) {
+  display: none;
+}
+
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(content) {
+  animation: page-leave 100ms both;
+}
+
+::view-transition-new(content) {
+  animation: page-enter 240ms 60ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes page-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

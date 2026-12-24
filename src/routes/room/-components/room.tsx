@@ -180,7 +180,7 @@ function Game<Question>({
           {children?.(question)}
           <div role="status">
             {result && (
-              <div className={"border-top pt-3 mb-3"}>
+              <div className={"answer border-top pt-3 mb-3"}>
                 <p className={"fs-5 mb-1"}>
                   <strong className={result.correct ? "text-success" : "text-primary"}>
                     {result.correct ? "Correct." : "Not quite."}
