@@ -1,6 +1,6 @@
 # Design System
 
-The logo is a newspaper with a FAKE stamp, and the interface borrows both. Pages are quiet paper, and the stamp is the one loud element: it lands on a question once the player answers. Do not use it for decoration elsewhere, other than the 404 page.
+The logo is a newspaper under a magnifying glass that finds a fake, in the crimson of the interface. Pages are quiet paper, and the FAKE stamp is the one loud element: it lands on a question once the player answers. Do not use it for decoration elsewhere, other than the 404 page.
 
 ## Styling
 
