@@ -12,6 +12,7 @@
     "imageAlt": "A person in glasses typing on a laptop at a desk with several screens full of code.",
     "headline": "Why programming is very bad for your health.",
     "background": "Source: Dennise's Awesome Facts",
+    "explanation": "The headline calls programming bad without any evidence, and the source is not a news outlet.",
     "isFake": true
   },
   {
@@ -27,6 +28,7 @@
     "imageAlt": "A person in a black face mask and a black shirt walking outdoors.",
     "headline": "Singapore YouTuber Dee Kosh charged with offering cash to boys below 18 for sexual services",
     "background": "Source: TheStar",
+    "explanation": "News outlets in Singapore and Malaysia reported on the court hearing on August 19, 2021. Several outlets covering the same event is a good sign.",
     "isFake": false
   },
   {
@@ -34,6 +36,7 @@
     "imageAlt": "Two medical illustrations side by side: a chest and a large intestine, each with one glowing spot.",
     "headline": "3 Reasons Why You Should Stop Eating Peanut Butter Cups!",
     "background": "Source: David Wolfe",
+    "explanation": "Snopes checked this post in 2017 and found that it misrepresents the science on three ingredients.",
     "isFake": true
   },
   {
@@ -49,6 +52,7 @@
     "imageAlt": "An astronaut in a white spacesuit working outside a spacecraft, next to a robotic arm.",
     "headline": "Chinese astronauts conduct second spacewalk outside planned space station.",
     "background": "Source: Cable News Network (CNN)",
+    "explanation": "Two astronauts worked outside China's Tianhe module on August 20, 2021. Space.com and Voice of America also reported it.",
     "isFake": false
   },
   {
@@ -56,6 +60,7 @@
     "imageAlt": "A group of armed men walking down a road from a guarded gate.",
     "headline": "Biden says second Kabul airport attack likely in 24-36 hours.",
     "background": "Source: Unknown",
+    "explanation": "The White House published this warning from President Biden on August 28, 2021, so the original statement can be checked.",
     "isFake": false
   },
   {
@@ -63,6 +68,7 @@
     "imageAlt": "A blurry orange ring of light around a dark center, on a black background.",
     "headline": "First Image of a Black Hole.",
     "background": "Using the Event Horizon Telescope, scientists obtained an image of the black hole at the center of the galaxy M87.\n\nSource: NASA",
+    "explanation": "The Event Horizon Telescope team released the image on April 10, 2019. The European Southern Observatory published it too.",
     "isFake": false
   },
   {
@@ -70,6 +76,7 @@
     "imageAlt": "A soccer player seen from behind, with one hand on their head. The shirt says Messi, number 10.",
     "headline": "Lionel Messi to leave Barcelona soccer team.",
     "background": "Source: Mundo Hispanico",
+    "explanation": "FC Barcelona announced on its own website on August 5, 2021 that Messi would not stay at the club.",
     "isFake": false
   },
   {

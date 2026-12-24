@@ -1,5 +1,5 @@
-Welcome to Faker Spotter! This is a digital toolkit prepared by the Sec 3 Cyberwellness Team 2021! Learn more about this toolkit by visiting the [about page](./about).
+Welcome to Faker Spotter, a digital toolkit prepared by the Sec 3 Cyberwellness Team 2021! You might have learnt many ways to protect yourself online, but how about fake news? Play through three escape rooms to find out. Learn more on the [about page](./about).
 
-During the cyberwellness week, you might have learnt many ways to protect yourself online, but how about fake news? Learn ways to protect yourself by playing this game!
-
-Each room starts with its maximum points, and a wrong answer can take some away. A room ends when you have answered enough questions correctly, or when its points fall below 100. The points left are added to your score, and the next room opens.
+- Each room starts with its maximum points, and a wrong answer can take some away.
+- Get enough answers right to finish a room. It also ends if you drop below 100 points.
+- The points left are added to your score, and the next room opens.

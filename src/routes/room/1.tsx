@@ -17,6 +17,11 @@ function Page() {
       answers={["Fact", "Opinion"]}
       isTrue={(question) => !question.isOpinion}
       textOf={(question) => question.statement}
+      explanationOf={(question) =>
+        question.isOpinion
+          ? "It says what someone thinks or feels, so another person could disagree."
+          : "It can be checked and proven, whatever anyone thinks of it."
+      }
     />
   );
 }
