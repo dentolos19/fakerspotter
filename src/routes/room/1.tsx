@@ -3,6 +3,7 @@ import useSWR from "swr";
 
 import { fetchJson } from "#/lib/client";
 import { ROOMS } from "#/lib/rooms";
+import { publicHead } from "#/lib/seo";
 
 import Room from "./-components/room";
 
@@ -12,8 +13,13 @@ type Statement = {
 };
 
 export const Route = createFileRoute("/room/1")({
-  head: () => ({ meta: [{ title: "Room 1 | Faker Spotter" }] }),
   component: Page,
+  head: () =>
+    publicHead(
+      "/room/1",
+      "Room 1: Fact or Opinion",
+      "Tell facts from opinions to escape the first Faker Spotter room.",
+    ),
 });
 
 function Page() {

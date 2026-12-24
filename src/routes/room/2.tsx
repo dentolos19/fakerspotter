@@ -3,6 +3,7 @@ import useSWR from "swr";
 
 import { fetchJson } from "#/lib/client";
 import { ROOMS } from "#/lib/rooms";
+import { publicHead } from "#/lib/seo";
 
 import Room from "./-components/room";
 
@@ -15,8 +16,13 @@ type Headline = {
 // TODO: Add the questions with several headlines in `public/database/headlines-multiple.json`.
 
 export const Route = createFileRoute("/room/2")({
-  head: () => ({ meta: [{ title: "Room 2 | Faker Spotter" }] }),
   component: Page,
+  head: () =>
+    publicHead(
+      "/room/2",
+      "Room 2: Fake Headlines",
+      "Pick out the fake headlines to escape the second Faker Spotter room.",
+    ),
 });
 
 function Page() {

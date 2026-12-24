@@ -8,11 +8,13 @@ import PageText from "#/components/page-text";
 import { fetchText } from "#/lib/client";
 import { nextStep } from "#/lib/progress";
 import { ROOMS } from "#/lib/rooms";
+import { publicHead } from "#/lib/seo";
 import settings from "#/lib/settings";
 
 export const Route = createFileRoute("/play")({
-  head: () => ({ meta: [{ title: "How to Play | Faker Spotter" }] }),
   component: Page,
+  head: () =>
+    publicHead("/play", "How to Play", "How the three Faker Spotter escape rooms work and how you earn points."),
 });
 
 function Page() {

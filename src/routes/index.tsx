@@ -2,8 +2,9 @@ import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 
 import RoomTrail from "#/components/room-trail";
 import { resumeStep } from "#/lib/progress";
+import { homeHead } from "#/lib/seo";
 
-export const Route = createFileRoute("/")({ component: Page });
+export const Route = createFileRoute("/")({ component: Page, head: homeHead });
 
 function Page() {
   const hydrated = useHydrated();

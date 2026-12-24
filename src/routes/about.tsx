@@ -5,10 +5,11 @@ import LoadError from "#/components/load-error";
 import Loading from "#/components/loading";
 import PageText from "#/components/page-text";
 import { fetchText } from "#/lib/client";
+import { publicHead } from "#/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({ meta: [{ title: "About | Faker Spotter" }] }),
   component: Page,
+  head: () => publicHead("/about", "About", "Who made Faker Spotter, and why spotting fake news is worth practicing."),
 });
 
 function Page() {

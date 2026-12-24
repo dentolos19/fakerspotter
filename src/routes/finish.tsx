@@ -6,11 +6,12 @@ import { AwardMark, AwardSteps } from "#/components/award-list";
 import Loading from "#/components/loading";
 import RoomClosed from "#/components/room-closed";
 import { awardFor, nextAwardFor } from "#/lib/awards";
+import { pageHead } from "#/lib/seo";
 import settings from "#/lib/settings";
 
 export const Route = createFileRoute("/finish")({
-  head: () => ({ meta: [{ title: "Your Award | Faker Spotter" }] }),
   component: Page,
+  head: () => pageHead("Your Award"),
 });
 
 function Page() {

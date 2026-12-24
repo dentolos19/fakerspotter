@@ -4,6 +4,7 @@ import useSWR from "swr";
 
 import { fetchJson } from "#/lib/client";
 import { ROOMS } from "#/lib/rooms";
+import { publicHead } from "#/lib/seo";
 
 import Room from "./-components/room";
 
@@ -18,8 +19,13 @@ type News = {
 };
 
 export const Route = createFileRoute("/room/3")({
-  head: () => ({ meta: [{ title: "Room 3 | Faker Spotter" }] }),
   component: Page,
+  head: () =>
+    publicHead(
+      "/room/3",
+      "Room 3: Fake News",
+      "Read whole stories and decide which are fake to escape the last Faker Spotter room.",
+    ),
 });
 
 function NewsImage({ alt, src }: { alt: string; src: string }) {
