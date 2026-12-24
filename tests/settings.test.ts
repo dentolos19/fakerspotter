@@ -12,6 +12,10 @@ Object.defineProperty(globalThis, "localStorage", {
       if (blocked) throw new Error("SecurityError");
       return items.get(key) ?? null;
     },
+    removeItem: (key: string) => {
+      if (blocked) throw new Error("SecurityError");
+      items.delete(key);
+    },
     setItem: (key: string, value: string) => {
       if (blocked) throw new Error("SecurityError");
       items.set(key, value);
@@ -71,6 +75,39 @@ test("a player can still play when the browser blocks storage", () => {
   settings.completeRoom(1, 250);
   expect(settings.score).toBe(250);
   expect(settings.nextRoom).toBe(2);
+  blocked = false;
+  settings.reset();
+});
+
+const attempt = { count: 1, missed: [], points: 300, question: "a", result: undefined, seen: ["a"] };
+
+test("a room in progress is kept until it is finished or reset", () => {
+  settings.saveAttempt(1, attempt);
+  expect(settings.attempt(1)).toMatchObject({ count: 1, question: "a" });
+  settings.completeRoom(1, 250);
+  expect(settings.attempt(1)).toBeUndefined();
+  // The same room, still open in another tab.
+  settings.saveAttempt(1, attempt);
+  expect(settings.attempt(1)).toBeUndefined();
+
+  settings.saveAttempt(2, attempt);
+  settings.reset();
+  expect(settings.attempt(2)).toBeUndefined();
+});
+
+test("an unreadable room in progress is ignored", () => {
+  for (const value of ["{", "null", "5"]) {
+    items.set("room1attempt", value);
+    expect(settings.attempt(1)).toBeUndefined();
+  }
+});
+
+test("a room in progress lasts until the page closes when the browser blocks storage", () => {
+  blocked = true;
+  settings.saveAttempt(1, attempt);
+  expect(settings.attempt(1)).toMatchObject({ count: 1 });
+  settings.completeRoom(1, 250);
+  expect(settings.attempt(1)).toBeUndefined();
   blocked = false;
   settings.reset();
 });

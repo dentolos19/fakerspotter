@@ -1,4 +1,4 @@
-import type { RoomNumber } from "#/lib/rooms";
+import type { RoomNumber, SavedRoom } from "#/lib/rooms";
 
 // Browsers can refuse storage, such as when a player blocks site data. Progress then lasts until the page closes.
 const unsaved = new Map<string, string>();
@@ -20,6 +20,16 @@ function write(key: string, value: string) {
   }
 }
 
+function remove(key: string) {
+  unsaved.delete(key);
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    // Storage that cannot be used has nothing to remove.
+  }
+}
+
+const attemptKey = (number: RoomNumber) => `room${number}attempt`;
 const roomKey = (number: RoomNumber) => `room${number}finished`;
 
 const settings = {
@@ -33,15 +43,31 @@ const settings = {
   isCompleted(number: RoomNumber) {
     return read(roomKey(number)) === "true";
   },
+  /** The room as the player left it, if they answered a question and have not finished it. */
+  attempt(number: RoomNumber): Partial<Record<keyof SavedRoom, unknown>> | undefined {
+    try {
+      const saved: unknown = JSON.parse(read(attemptKey(number)) ?? "null");
+      return typeof saved === "object" && saved !== null ? saved : undefined;
+    } catch {
+      return undefined;
+    }
+  },
+  saveAttempt(number: RoomNumber, room: SavedRoom) {
+    if (!settings.isCompleted(number)) write(attemptKey(number), JSON.stringify(room));
+  },
   /** Adds the points once, even when the same room was also open in another tab. */
   completeRoom(number: RoomNumber, points: number) {
+    remove(attemptKey(number));
     if (settings.isCompleted(number)) return;
     write("score", (settings.score + points).toString());
     write(roomKey(number), "true");
   },
   reset() {
     write("score", "0");
-    for (const number of [1, 2, 3] as const) write(roomKey(number), "false");
+    for (const number of [1, 2, 3] as const) {
+      write(roomKey(number), "false");
+      remove(attemptKey(number));
+    }
   },
 };
 

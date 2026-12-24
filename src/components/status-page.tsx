@@ -5,12 +5,15 @@ export default function StatusPage({
   title,
   action,
   children,
+  details,
   focusTitle = false,
   stamp,
 }: {
   title: string;
   action: React.ReactNode;
   children: React.ReactNode;
+  /** More to read below the next step. */
+  details?: React.ReactNode;
   /** Moves focus to the title, for when this replaces the control that was just used. */
   focusTitle?: boolean;
   stamp?: string;
@@ -23,6 +26,7 @@ export default function StatusPage({
       </h1>
       <div className={"fs-5 mb-4"}>{children}</div>
       <div className={"d-flex flex-wrap justify-content-center gap-2"}>{action}</div>
+      {details}
     </main>
   );
 }

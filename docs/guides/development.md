@@ -14,7 +14,7 @@ This guide covers what goes beyond the [README Setup](../../README.md#setup): th
 - Quiz content lives in static JSON under `public/database/`, and page copy lives in Markdown under `public/assets/`.
 - Word Room 1 facts so they stay true over time, and check them against a reliable source. Avoid current office holders and records.
 - Every item in `news.json` needs an `imageAlt` that describes the photo without giving away the answer. Add an `explanation` only when a fact check or official source supports it.
-- Player progress is stored in `localStorage` through [`src/lib/settings.ts`](../../src/lib/settings.ts), so clear the site's storage to start a new game.
+- Player progress is stored in `localStorage` through [`src/lib/settings.ts`](../../src/lib/settings.ts), so clear the site's storage to start a new game. A room in progress is stored by the text of its questions, so changing a question that a player has seen starts that room again.
 
 ## Bindings
 

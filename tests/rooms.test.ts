@@ -1,6 +1,6 @@
 import { afterEach, expect, spyOn, test } from "bun:test";
 
-import { answerQuestion, nextQuestion, ROOMS, scoreAnswer, startRoom } from "#/lib/rooms";
+import { answerQuestion, nextQuestion, restoreRoom, ROOMS, saveRoom, scoreAnswer, startRoom } from "#/lib/rooms";
 
 const rules = { maxPenalty: 60, points: 300, questions: 10 };
 const random = spyOn(Math, "random");
@@ -75,4 +75,40 @@ test("every room ends after enough correct answers and keeps its points", () => 
     expect(room).toMatchObject({ count: details.questions, finished: true, points: details.points });
   }
   expect(Object.values(ROOMS).reduce((total, { points }) => total + points, 0)).toBe(1000);
+});
+
+test("a room remembers each missed question once", () => {
+  random.mockReturnValue(0);
+  const room = startRoom(rules, questions);
+  const once = answerQuestion(rules, room, false);
+  expect(once.missed).toEqual([room.question]);
+  expect(answerQuestion(rules, { ...once, result: undefined }, false).missed).toEqual([room.question]);
+  expect(answerQuestion(rules, room, true).missed).toEqual([]);
+});
+
+const textOf = (question: string) => question;
+
+test("a room in progress continues where the player left it", () => {
+  random.mockReturnValue(0.1);
+  const answered = answerQuestion(rules, startRoom(rules, questions), false);
+  for (const room of [answered, nextQuestion(answered, questions)]) {
+    const saved = JSON.parse(JSON.stringify(saveRoom(room, textOf)));
+    expect(restoreRoom(rules, saved, questions, textOf)).toEqual(room);
+  }
+});
+
+test("a stored room that is broken or out of date is not continued", () => {
+  const saved = saveRoom(startRoom(rules, questions), textOf);
+  expect(restoreRoom(rules, undefined, questions, textOf)).toBeUndefined();
+  for (const change of [
+    { count: 10 },
+    { count: "3" },
+    { missed: null },
+    { points: 99 },
+    { points: 999 },
+    { question: "removed" },
+    { seen: ["removed"] },
+  ])
+    expect(restoreRoom(rules, { ...saved, ...change }, questions, textOf)).toBeUndefined();
+  expect(restoreRoom(rules, { ...saved, result: "yes" }, questions, textOf)?.result).toBeUndefined();
 });

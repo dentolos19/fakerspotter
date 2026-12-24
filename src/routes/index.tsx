@@ -1,16 +1,13 @@
 import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 
 import RoomTrail from "#/components/room-trail";
-import { nextStep } from "#/lib/progress";
-import settings from "#/lib/settings";
+import { resumeStep } from "#/lib/progress";
 
 export const Route = createFileRoute("/")({ component: Page });
 
 function Page() {
   const hydrated = useHydrated();
-  // A new player reads the rules first. A returning one carries on where they left.
-  const started = hydrated && settings.nextRoom !== 1;
-  const step = started ? nextStep() : ({ label: "Play", to: "/play" } as const);
+  const step = hydrated ? resumeStep() : ({ label: "Play", to: "/play" } as const);
 
   return (
     <main className={"cover my-auto py-4"}>

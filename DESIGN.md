@@ -36,8 +36,11 @@ The logo is a newspaper with a FAKE stamp, and the interface borrows both. Pages
 - Answer choices are two large `btn-dark` buttons of equal width. They share one color, so neither looks like the right answer.
 - After an answer, the result takes the place of the buttons in the same card. It says in words whether the answer was correct, so color is never the only sign. The stamp shows the right answer, not the player's, and hangs off the card's edge so it never covers the question.
 - A page has one `btn-primary` action. Secondary actions use `btn-outline-secondary`.
+- Points are the stake in a room, so the number left is bold. It turns crimson with a one-line warning when a wrong answer could end the room. The line always takes up space, so the card does not move.
+- The end of a room lists missed questions below the next step, so reading them is optional.
+- The finish page shows the five awards as steps under a `meter`, with those still to earn faded.
 - [`src/components/room-trail.tsx`](src/components/room-trail.tsx) shows the three rooms with a check on each complete one.
-- Errors and blocked states use [`src/components/status-page.tsx`](src/components/status-page.tsx): a centered title, one sentence, and the next step. [`src/components/load-error.tsx`](src/components/load-error.tsx) offers Try Again, and [`src/components/room-closed.tsx`](src/components/room-closed.tsx) offers Play.
+- Errors and blocked states use [`src/components/status-page.tsx`](src/components/status-page.tsx): a centered title, one sentence, and the next step. [`src/components/load-error.tsx`](src/components/load-error.tsx) offers Try Again, and [`src/components/room-closed.tsx`](src/components/room-closed.tsx) offers the player's next step.
 - Actions that delete progress ask for confirmation in a React Bootstrap `Modal`.
 - News photos sit in a fixed 16:9 frame with `object-fit-contain`, so the page does not move while they load and nothing is cropped.
 - Award images are SVG files in `public/assets/`. Lists and the finish page show only the crown through `AwardMark` (`award-mark`), hiding the baked-in title text.

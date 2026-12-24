@@ -31,7 +31,7 @@ function Page() {
           {step.label}
         </Link>
         <Link className={"btn btn-outline-secondary btn-lg"} to={"/"} activeOptions={{ exact: true }}>
-          Back
+          Home
         </Link>
       </div>
 
@@ -43,7 +43,7 @@ function Page() {
             <div className={"flex-grow-1"}>
               <h3 className={"h6 fw-bold mb-1"}>{room.title}</h3>
               <div className={"small text-body-secondary"}>
-                {room.questions} questions, up to {room.points} points
+                {room.questions} correct, up to {room.points} points
               </div>
             </div>
             <RoomStatus number={room.number} />
@@ -60,6 +60,9 @@ function Page() {
 function RoomStatus({ number }: { number: keyof typeof ROOMS }) {
   if (settings.isCompleted(number))
     return <span className={"small fw-semibold text-success text-nowrap"}>Completed</span>;
-  if (number === settings.nextRoom) return <span className={"small fw-semibold text-nowrap"}>Up Next</span>;
+  if (number === settings.nextRoom)
+    return (
+      <span className={"small fw-semibold text-nowrap"}>{settings.attempt(number) ? "In Progress" : "Up Next"}</span>
+    );
   return <span className={"small text-body-secondary text-nowrap"}>Locked</span>;
 }

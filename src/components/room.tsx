@@ -10,7 +10,7 @@ import StatusPage from "#/components/status-page";
 import { useTips } from "#/lib/database";
 import { focusOnMount } from "#/lib/focus";
 import { nextStep } from "#/lib/progress";
-import { answerQuestion, nextQuestion, type RoomDetails, startRoom } from "#/lib/rooms";
+import { answerQuestion, nextQuestion, restoreRoom, type RoomDetails, saveRoom, startRoom } from "#/lib/rooms";
 import settings from "#/lib/settings";
 import { pickRandom } from "#/lib/utilities";
 
@@ -54,9 +54,12 @@ function Game<Question>({
     if (settings.isCompleted(number)) return "completed";
     if (number !== settings.nextRoom) return "locked";
   });
-  const [room, setRoom] = useState(() => startRoom(details, questions));
+  const [room, setRoom] = useState(
+    () => restoreRoom(details, settings.attempt(number), questions, textOf) ?? startRoom(details, questions),
+  );
   const [round, setRound] = useState(1);
   const [leaving, setLeaving] = useState(false);
+  const answerOf = (question: Question) => (isTrue(question) ? answers[0] : answers[1]);
 
   const { data: tips } = useTips();
   const tip = useMemo(() => (tips ? pickRandom(tips) : undefined), [tips]);
@@ -68,18 +71,41 @@ function Game<Question>({
 
   if (leaving) {
     const step = nextStep();
+    const endedEarly = room.count < details.questions;
+    // Room 1 gives every fact the same reason, so each reason is only written once.
+    const reasons = room.missed.map((question) => explanationOf?.(question));
     return (
       <StatusPage
         focusTitle
-        title={`Room ${number} Complete`}
+        title={`Room ${number} ${endedEarly ? "Over" : "Complete"}`}
         action={
           <Link className={"btn btn-primary btn-lg"} to={step.to}>
             {step.label}
           </Link>
         }
+        details={
+          room.missed.length > 0 && (
+            <section className={"mt-5 text-start"}>
+              <h2 className={"h4 fw-bold mb-3"}>Questions You Missed</h2>
+              <ul className={"list-group"}>
+                {room.missed.map((question, index) => (
+                  <li key={textOf(question)} className={"list-group-item py-3"}>
+                    <h3 className={"h6 fw-bold mb-1"}>{textOf(question)}</h3>
+                    <p className={"mb-0"}>
+                      The answer is <strong>{answerOf(question)}</strong>.{" "}
+                      {reasons.indexOf(reasons[index]) === index && (
+                        <span className={"text-body-secondary"}>{reasons[index]}</span>
+                      )}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
       >
         <p>
-          {room.count < details.questions && "The room ended because its points fell below 100. "}
+          {endedEarly && "The room ended because its points fell below 100. "}
           You kept <strong>{room.points}</strong> of {details.points} points. Your total score is{" "}
           <strong>{settings.score}</strong>.
         </p>
@@ -89,12 +115,14 @@ function Game<Question>({
   }
 
   const { question, result } = room;
-  const answer = isTrue(question) ? answers[0] : answers[1];
+  const answer = answerOf(question);
+  const atRisk = !room.finished && room.points - details.maxPenalty < 100;
   const explanation = explanationOf?.(question);
 
   const answerHandler = (picked: string) => {
     const answered = answerQuestion(details, room, picked === answer);
     if (answered.finished) settings.completeRoom(number, answered.points);
+    else settings.saveAttempt(number, saveRoom(answered, textOf));
     setRoom(answered);
   };
 
@@ -103,7 +131,9 @@ function Game<Question>({
       setLeaving(true);
       return;
     }
-    setRoom(nextQuestion(room, questions));
+    const next = nextQuestion(room, questions);
+    settings.saveAttempt(number, saveRoom(next, textOf));
+    setRoom(next);
     setRound(round + 1);
   };
 
@@ -117,16 +147,20 @@ function Game<Question>({
           <span key={index} className={index < room.count ? "filled" : undefined} />
         ))}
       </div>
-      <div className={"d-flex flex-wrap justify-content-between column-gap-3 mb-4 text-body-secondary"}>
+      <div className={"d-flex flex-wrap justify-content-between column-gap-3 text-body-secondary"}>
         <span>
           {room.count} of {details.questions} correct
         </span>
         <span>
-          {room.points} of {details.points} points
+          <strong className={atRisk ? "text-primary" : "text-body"}>{room.points}</strong> of {details.points} points
         </span>
       </div>
+      {/* Always takes up its line, so the card stays in place when the warning appears. */}
+      <p className={"warning small fw-semibold text-primary mb-0"} role="status">
+        {atRisk && "A wrong answer could end this room."}
+      </p>
       <div
-        className={"card mt-5"}
+        className={"card mt-4"}
         // Holding Enter or Space would otherwise answer and skip questions unread.
         onKeyDown={(event) => event.repeat && (event.key === "Enter" || event.key === " ") && event.preventDefault()}
       >

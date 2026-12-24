@@ -22,7 +22,7 @@ function Page() {
       <PageText>{text}</PageText>
       <div className={"mt-4"}>
         <Link className={"btn btn-outline-secondary"} to={"/"} activeOptions={{ exact: true }}>
-          Back
+          Home
         </Link>
       </div>
     </main>
