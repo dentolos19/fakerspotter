@@ -8,6 +8,27 @@ export function AwardMark({ image, large = false }: { image: string; large?: boo
   );
 }
 
+/** The five awards from first to last, filled up to the one that a score earns. */
+export function AwardSteps({ score }: { score: number }) {
+  return (
+    <ol className={"award-steps meter list-unstyled d-flex gap-1 mx-auto mt-4 mb-0"}>
+      {[...AWARDS].reverse().map(({ image, minimum, title }) => {
+        const earned = score >= minimum;
+        return (
+          <li key={title} className={earned ? undefined : "locked"}>
+            <span className={earned ? "filled" : undefined} />
+            <AwardMark image={image} />
+            <span className={"visually-hidden"}>
+              {title}, {earned ? "earned" : "not earned"} at{" "}
+            </span>
+            <small className={earned ? "fw-semibold" : "text-body-secondary"}>{minimum}</small>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 /** Every award and the score it takes, best first. */
 export default function AwardList() {
   return (

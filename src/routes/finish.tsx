@@ -2,7 +2,7 @@ import { createFileRoute, Link, useHydrated, useNavigate } from "@tanstack/react
 import { useState } from "react";
 import { Modal } from "react-bootstrap";
 
-import { AwardMark } from "#/components/award-list";
+import { AwardMark, AwardSteps } from "#/components/award-list";
 import Loading from "#/components/loading";
 import RoomClosed from "#/components/room-closed";
 import { awardFor, nextAwardFor } from "#/lib/awards";
@@ -40,7 +40,8 @@ function Page() {
           Reach {nextAward.minimum} points to become a {nextAward.title}.
         </p>
       )}
-      <div className={"d-flex flex-wrap justify-content-center gap-2 mt-4"}>
+      <AwardSteps score={settings.score} />
+      <div className={"d-flex flex-wrap justify-content-center gap-2 mt-5"}>
         <button type="button" className={"btn btn-primary btn-lg"} onClick={() => setConfirming(true)}>
           Play Again
         </button>

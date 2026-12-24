@@ -178,14 +178,24 @@ h1 {
   min-height: 2.6em;
 }
 
-.meter > span {
+/* One line on every screen, so it keeps clear of the stamp below it. */
+.warning {
+  min-height: 1.5rem;
+  white-space: nowrap;
+}
+
+.meter > * {
   flex: 1;
+}
+
+.meter span:empty {
+  display: block;
   height: 0.5rem;
   border-radius: 0.25rem;
   background-color: var(--bs-border-color);
 }
 
-.meter > .filled {
+.meter span.filled:empty {
   background-color: var(--bs-primary);
 }
 
@@ -226,6 +236,21 @@ h1 {
 
 .award-mark-lg:has(.whole) {
   height: 3.2em;
+}
+
+/* The five awards as steps. The ones still to earn are faded. */
+.award-steps {
+  max-width: 30rem;
+}
+
+.award-steps .award-mark {
+  margin: 0.75rem auto 0.25rem;
+  font-size: clamp(0.75rem, 3.5vw, 1.125rem);
+}
+
+.award-steps .locked .award-mark {
+  filter: grayscale(1);
+  opacity: 0.35;
 }
 
 /* Bootstrap controls are 38px to 43px tall, below the 44px touch target. */
