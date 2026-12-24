@@ -30,7 +30,7 @@ function Page() {
 
   return (
     <main className={"my-auto py-4 text-center"}>
-      <h1 className={"display-5 fw-bold mb-4"}>Congratulations!</h1>
+      <h1 className={"display-5 fw-bold mb-4"}>Your Award</h1>
       <AwardMark image={award.image} large />
       <h2 className={"h3 fw-bold mt-4"}>{award.title}</h2>
       <p className={"fs-5 mb-1"}>
