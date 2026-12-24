@@ -29,7 +29,7 @@ The logo is a newspaper with a FAKE stamp, and the interface borrows both. Pages
 - The root layout is a flex column at least as tall as the screen, with the navigation bar above a padded Bootstrap `container`. Its `page` class keeps every page in one readable 45rem column, except the home page's wider `cover`.
 - Pages to read or play start at the top. Short pages, such as Home, Finish, and status pages, are centered with `my-auto`.
 - [`src/components/navigation-bar.tsx`](src/components/navigation-bar.tsx) shows the icon and name as the brand, with an About link. It has no menu button because one link always fits.
-- Room pages use [`src/components/room.tsx`](src/components/room.tsx): the title, a meter with one step per question, the points, a card with the question, and a tip below it.
+- Room pages use [`src/routes/room/-components/room.tsx`](src/routes/room/-components/room.tsx): the title, a meter with one step per question, the points, a card with the question, and a tip below it.
 
 ## Components
 

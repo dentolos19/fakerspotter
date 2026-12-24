@@ -14,7 +14,7 @@
 
 `environment` selects the stage. An empty environment or `production` deploys the `production` stage; any other name deploys its own stage. `workerName` in `alchemy.run.ts` is the only hard-coded name, and every resource name derives from it. The `production` stage's app Worker is `fakerspotter-app`, and every other stage appends its name, so the `staging` stage's Worker is `fakerspotter-app-staging`. The stack adopts nothing, so a name that already exists in Cloudflare fails the deploy instead of taking over a live resource. Only `production` is served on `fakerspotter.dennise.me`; other stages use their `workers.dev` URL.
 
-Deployed stages keep their state in Cloudflare, in the `fakerspotter-state` Worker, so CI and every machine with the Cloudflare credentials share it. State is encrypted with `ALCHEMY_PASSWORD`; keep it in a password manager. The deployment token needs access to Workers Scripts, Workers KV, and the `fakerspotter.dennise.me` zone's Workers routes.
+Deployed stages keep their state in the `denizen-state` Worker at `state.dennise.me`, which every project shares and the Denizen repository provisions, so CI and every machine with the Cloudflare credentials use the same state. State is encrypted with `ALCHEMY_PASSWORD`; keep it in a password manager. The deployment token needs access to Workers Scripts, Workers KV, and the `fakerspotter.dennise.me` zone's Workers routes.
 
 ## Credentials
 
