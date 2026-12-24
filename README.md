@@ -4,7 +4,7 @@
 
 Faker Spotter is an interactive toolkit that teaches students how to identify fake news and protect themselves from misinformation online. A secondary school cyberwellness team built it for the National Cyberwellness Advocacy Challenge 2021, where it won a Silver award.
 
-Players work through three escape rooms in the browser, earning points for correct answers and an award at the end. All content is static, and progress is saved on the device, so there are no accounts or server state.
+Players work through three escape rooms in the browser. Progress is saved on the device, so there are no accounts.
 
 ## Features
 
