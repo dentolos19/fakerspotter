@@ -10,7 +10,7 @@ Faker Spotter ran its Next.js App Router code on Vinext, while the owner's other
 
 ## Decision
 
-- **Framework**: Move the pages to TanStack Start with file routes in `src/routes/`, following NYP Tech as the reference. Every address, the page metadata, and the `localStorage` keys stay the same.
+- **Framework**: Move the pages to TanStack Start with file routes in `src/routes/`, following NYP Tech as the reference. Every address, the page metadata, and the `localStorage` keys stay the same. The keys were renamed on December 25, 2026, and saved progress moves with them.
 - **Interface**: Keep React Bootstrap and Bootstrap. Moving to shadcn/ui and Tailwind CSS would redesign a finished app for no gain to players.
 - **Styles**: Import Bootstrap's compiled stylesheet, because the Sass bundle had no overrides. Inter comes from `@fontsource-variable/inter` instead of `next/font`.
 - **Statuses**: TanStack Start renders pages for every method and redirects a trailing slash with 307. [`src/lib/http.server.ts`](../../src/lib/http.server.ts) keeps the 405 and 308 that Vinext sent.

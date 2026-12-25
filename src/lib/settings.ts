@@ -1,3 +1,4 @@
+import "#/lib/rename-storage";
 import type { RoomNumber, SavedRoom } from "#/lib/rooms";
 
 // Browsers can refuse storage, such as when a player blocks site data. Progress then lasts until the page closes.
@@ -29,12 +30,13 @@ function remove(key: string) {
   }
 }
 
-const attemptKey = (number: RoomNumber) => `room${number}attempt`;
-const roomKey = (number: RoomNumber) => `room${number}finished`;
+const SCORE_KEY = "fakerspotter.score";
+const attemptKey = (number: RoomNumber) => `fakerspotter.room${number}.attempt`;
+const roomKey = (number: RoomNumber) => `fakerspotter.room${number}.finished`;
 
 const settings = {
   get score() {
-    return Math.max(0, Number.parseInt(read("score") ?? "", 10) || 0);
+    return Math.max(0, Number.parseInt(read(SCORE_KEY) ?? "", 10) || 0);
   },
   /** The first room left to play, or undefined once all are complete. */
   get nextRoom() {
@@ -59,11 +61,11 @@ const settings = {
   completeRoom(number: RoomNumber, points: number) {
     remove(attemptKey(number));
     if (settings.isCompleted(number)) return;
-    write("score", (settings.score + points).toString());
+    write(SCORE_KEY, (settings.score + points).toString());
     write(roomKey(number), "true");
   },
   reset() {
-    write("score", "0");
+    write(SCORE_KEY, "0");
     for (const number of [1, 2, 3] as const) {
       write(roomKey(number), "false");
       remove(attemptKey(number));

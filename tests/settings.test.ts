@@ -43,7 +43,11 @@ test("a new player starts with nothing", () => {
 test("progress is stored under the published keys", () => {
   settings.completeRoom(1, 250);
   settings.completeRoom(2, 200);
-  expect(Object.fromEntries(items)).toEqual({ room1finished: "true", room2finished: "true", score: "450" });
+  expect(Object.fromEntries(items)).toEqual({
+    "fakerspotter.room1.finished": "true",
+    "fakerspotter.room2.finished": "true",
+    "fakerspotter.score": "450",
+  });
   expect(settings.score).toBe(450);
   expect(settings.nextRoom).toBe(3);
 });
@@ -63,9 +67,9 @@ test("a reset returns to the first room with no score", () => {
 });
 
 test("an unreadable or negative score counts as zero", () => {
-  items.set("score", "undefined");
+  items.set("fakerspotter.score", "undefined");
   expect(settings.score).toBe(0);
-  items.set("score", "-50");
+  items.set("fakerspotter.score", "-50");
   expect(settings.score).toBe(0);
 });
 
@@ -97,7 +101,7 @@ test("a room in progress is kept until it is finished or reset", () => {
 
 test("an unreadable room in progress is ignored", () => {
   for (const value of ["{", "null", "5"]) {
-    items.set("room1attempt", value);
+    items.set("fakerspotter.room1.attempt", value);
     expect(settings.attempt(1)).toBeUndefined();
   }
 });
