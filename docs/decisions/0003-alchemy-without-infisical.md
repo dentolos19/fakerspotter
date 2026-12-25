@@ -38,6 +38,7 @@ Production cut over on December 20, 2026, leaving the live `fakerspotter` Worker
 - Losing `ALCHEMY_PASSWORD` loses access to anything Alchemy encrypts in state.
 - When the Worker first reads a secret, add an Infisical project and the secrets provider as in Pennywise, restore `.env.template`, add the OIDC login to the workflow, and supersede this decision.
 - Rolling back means redeploying `3a633ce` with the `cf` CLI, which recreates the `fakerspotter` Worker, and moving the domain back.
+- On December 25, 2026, the production Worker was renamed in place from `fakerspotter-app` to `fakerspotter`, because the app's main resources share its plain name. Cloudflare kept the Worker's ID, domains, and data. Mentions of `fakerspotter-app` in earlier text use the old name.
 
 ### References
 

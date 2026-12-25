@@ -12,9 +12,9 @@ const productionStage = "production";
 const domain = "fakerspotter.dennise.me";
 
 /**
- * Derives every resource name from `workerName`: the app Worker is `fakerspotter-app`. Every stage other than
- * production appends its own name, so `fakerspotter-app` becomes `fakerspotter-app-staging`. Names only allow
- * lowercase letters, digits, and hyphens, so `dev_dennise` becomes `dev-dennise`.
+ * Derives every resource name from `workerName`: the app Worker is `fakerspotter`. Every other stage appends its own
+ * name, so `fakerspotter` becomes `fakerspotter-staging`. Names only allow lowercase letters, digits, and hyphens, so
+ * `dev_dennise` becomes `dev-dennise`.
  */
 const names = Effect.gen(function* () {
   const { stage } = yield* Stack;
@@ -35,7 +35,7 @@ export const App = Cloudflare.Website.Vite(
     const name = yield* names;
     const production = stage === productionStage;
     return {
-      name: name("app"),
+      name: name(),
       main: "./src/server.ts",
       // The date turns on `nodejs_compat`, which TanStack Start needs, so the app sets no flags.
       compatibility: { date: "2026-10-01" },
